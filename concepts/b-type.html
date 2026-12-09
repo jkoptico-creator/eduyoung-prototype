@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>시안 B · 한글 타이포그래피가 이끄는 홈페이지 | 에듀영</title>
+<link rel="stylesheet" href="../assets/ey.css?v=20261210b">
+<style>
+/* Concept B: the sentence is the scene, and the sentence is the form. Mobile first. */
+:root{--pad:20px;--paper:#F7F7F7;--mute:#5E5E63;--rule:#DCDCDF;--slot:#1F7F82;--doc:6px;--max:1280px}
+body{background:var(--paper);color:var(--ink)}
+::selection{background:rgba(45,184,188,.3)}
+.in{width:min(var(--max),100%);margin-inline:auto;padding-inline:var(--pad)}
+.btn{white-space:nowrap}
+.textlink{min-height:44px;align-items:center}
+.btn-teal{background:var(--teal);color:var(--ink)} .btn-teal:hover{background:#45C3C6}
+h2{text-wrap:balance}
+.h2{font-size:clamp(30px,6.6vw,64px);font-weight:700;line-height:1.14;letter-spacing:-.045em;color:var(--ink)}
+.nw{white-space:nowrap}
+
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 var(--pad);background:var(--paper);transition:box-shadow .3s}
+.nav.scrolled{box-shadow:0 1px 0 var(--rule)}
+.nav>a:first-child{display:inline-flex;align-items:center;min-height:44px}
+.nav img{height:19px;width:auto}
+.nav .btn{min-height:44px;padding:0 16px;font-size:14px}
+
+/* the fill-in sentence, shared by ① and ⑥ */
+.say{font-size:clamp(34px,8.6vw,108px);font-weight:700;line-height:1.28;letter-spacing:-.045em;color:var(--ink);word-break:keep-all;max-width:13.5em}
+.say .w{white-space:nowrap}
+.slot{display:inline-block;position:relative;vertical-align:baseline}
+.slot input{font:inherit;letter-spacing:inherit;color:var(--slot);background:none;border:0;outline:0;padding:0 .04em;margin:0;width:var(--w,4em);min-width:1.6em;border-bottom:.07em solid currentColor;border-radius:0;transition:color .2s}
+.slot input::placeholder{color:#8E8E93;opacity:1}
+.slot input:focus{color:var(--ink);background:rgba(45,184,188,.14)}
+.chip{display:inline-block;width:1.7em;height:.9em;border-radius:.45em;overflow:hidden;vertical-align:-.04em;margin:0 .06em;background:#D8D8DA}
+.chip img{width:100%;height:100%;object-fit:cover}
+.help{margin-top:16px;font-size:15px;line-height:1.6;color:var(--mute)}
+.go{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.go .btn-teal{min-height:52px;padding:0 24px;font-size:16px}
+.go .free{font-size:15px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;min-height:44px;display:inline-flex;align-items:center}
+
+/* ① */
+.hero{min-height:calc(100svh - 60px);display:flex;flex-direction:column;justify-content:center;padding:28px 0 40px}
+.hero h1{font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.hero .say{margin-top:18px}
+.freeform{margin-top:16px;max-width:640px;display:none}
+.freeform.on{display:block}
+.freeform textarea{width:100%;min-height:96px;resize:none;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:16px;line-height:1.55;background:#fff;box-shadow:inset 0 0 0 1.5px #2C2C2E;color:var(--ink)}
+.freeform textarea:focus{outline:0;box-shadow:inset 0 0 0 2px var(--ink),0 0 0 4px rgba(32,138,141,.3)}
+.who{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.who img{width:26px;height:26px}
+.who span{font-weight:500;color:var(--mute)}
+.daylines{margin-top:clamp(28px,6vh,64px);padding-top:16px;border-top:1px solid var(--rule);display:grid;gap:6px;font-size:17px;line-height:1.6;color:var(--mute)}
+.daylines b{color:var(--ink);font-weight:600}
+
+/* ② */
+.answer{padding:clamp(64px,12vh,120px) 0;background:#fff}
+.lead{display:flex;gap:12px;align-items:flex-start;max-width:44em}
+.lead img{width:34px;height:34px;flex:none;margin-top:4px}
+.lead p{font-size:clamp(22px,4.6vw,40px);font-weight:600;line-height:1.36;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.lead cite{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;color:var(--mute)}
+.title{margin-top:clamp(28px,5vh,48px);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.title h3{font-size:clamp(18px,2.2vw,24px);font-weight:700;letter-spacing:-.02em}
+.title span{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+.two{display:grid;gap:36px;margin-top:24px}
+.col h4{font-size:clamp(30px,6.4vw,64px);font-weight:700;line-height:1.1;letter-spacing:-.045em;color:var(--ink)}
+.col .sub{margin-top:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.col dl{margin-top:16px}
+.col dl div{padding:12px 0;border-top:1px solid var(--rule)}
+.col dt{font-size:13.5px;font-weight:600;color:var(--mute)}
+.col dd{margin-top:2px;font-size:17px;line-height:1.55;color:var(--ink)}
+.col dd small{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--mute);margin-top:4px}
+.col dd small::before{content:"";width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor}
+.next{margin-top:36px;padding-top:16px;border-top:2px solid var(--ink);font-size:clamp(19px,2.4vw,26px);font-weight:600;line-height:1.5;letter-spacing:-.02em;color:var(--ink);max-width:36em}
+.next b{color:var(--teal-dark)}
+.acts{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn{min-height:48px}
+.fine{margin-top:12px;font-size:12.5px;line-height:1.6;color:var(--mute)}
+
+/* ③ the counsellor's mark, set as type */
+.note{padding:clamp(80px,14vh,160px) 0 clamp(64px,10vh,120px)}
+.mark-scene{margin-top:clamp(28px,6vh,64px);display:grid;gap:20px;align-items:end}
+.big7{position:relative;font-size:clamp(150px,44vw,360px);font-weight:800;line-height:.86;letter-spacing:-.07em;color:var(--ink);font-variant-numeric:tabular-nums}
+.big7 small{display:block;font-size:clamp(16px,1.6vw,20px);font-weight:600;letter-spacing:0;color:var(--mute);margin-top:22px;line-height:1.5}
+.big7 .g{position:relative;display:inline-block;line-height:1}
+.big7 i{position:absolute;left:.02em;right:.06em;bottom:.02em;height:.045em;min-height:6px;border-radius:4px;background:var(--teal);transform-origin:0 50%}
+.said blockquote{font-size:clamp(22px,4.8vw,40px);font-weight:600;line-height:1.45;letter-spacing:-.035em;color:var(--ink);text-wrap:pretty}
+.said .by{margin-top:18px;display:flex;align-items:center;gap:12px}
+.said .by img{width:64px;height:64px;border-radius:var(--doc);object-fit:cover;object-position:50% 20%}
+.said .by b{display:block;font-size:17px}
+.said .by span{font-size:13.5px;color:var(--mute)}
+.roster{margin-top:clamp(64px,10vh,110px);padding-top:20px;border-top:1px solid var(--rule)}
+.roster h3{font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
+.roster p{margin-top:6px;font-size:16px;line-height:1.6;color:var(--mute);max-width:36em}
+.names{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none}
+.names li{display:flex;align-items:center;gap:10px;font-size:clamp(26px,5vw,48px);font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.names img{width:1.1em;height:1.1em;border-radius:6px;object-fit:cover;object-position:50% 20%}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+
+/* ④ */
+.portal{padding:clamp(80px,13vh,140px) 0;background:#EEEEEF}
+.portal-grid{display:grid;gap:40px}
+.ladder{margin-top:28px;list-style:none;display:grid;gap:0}
+.ladder li{padding:14px 0;border-top:1px solid #D2D2D6}
+.ladder li b{display:block;font-size:clamp(24px,4.4vw,40px);font-weight:700;letter-spacing:-.04em;color:#A1A1A6;line-height:1.15}
+.ladder li span{display:block;margin-top:4px;font-size:16px;line-height:1.6;color:#4A4A4F}
+.ladder li.now b{color:var(--ink)}
+.ladder li.now b::after{content:"";display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--teal);margin-left:.25em;transform:translateY(-.5em)}
+.ladder li.now span{color:var(--ink);font-weight:600}
+.links{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px 22px;font-size:15px}
+.handset{display:flex;flex-direction:column;align-items:center;gap:16px}
+.handset .phone{--w:min(330px,80vw)}
+.handset .app{position:absolute;inset:0}
+.handset p{max-width:21em;text-align:center;font-size:15px;font-weight:600;line-height:1.5}
+
+/* ⑤ */
+.voice{padding:clamp(88px,15vh,170px) 0 clamp(40px,7vh,80px)}
+.voice blockquote{font-size:clamp(28px,6.4vw,64px);font-weight:700;line-height:1.32;letter-spacing:-.045em;color:var(--ink);text-wrap:pretty}
+.voice blockquote em{font-style:normal;color:var(--teal-dark)}
+.voice cite{display:block;margin-top:22px;font-style:normal;font-size:17px;font-weight:600}
+.voice cite span{font-weight:500;color:var(--mute);margin-left:8px}
+.voice .who2{margin-top:6px;font-size:14px;color:var(--mute)}
+.day{padding:clamp(56px,10vh,120px) 0 clamp(80px,13vh,150px)}
+.moment{display:grid;gap:16px;padding:28px 0;border-top:1px solid var(--rule)}
+.moment .t{font-size:clamp(34px,7.4vw,84px);font-weight:700;line-height:1.1;letter-spacing:-.045em;color:var(--ink)}
+.moment .t i{font-style:normal;color:#A1A1A6}
+.moment p{font-size:16px;line-height:1.65;color:#48484C;max-width:28em}
+.moment .en{margin-top:6px;font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--ink)}
+.moment figure{margin:0;width:min(72%,340px)}
+.moment figure img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--doc)}
+.moment figcaption{margin-top:6px;font-size:13px;color:var(--mute)}
+
+/* ⑥ the same sentence, now theirs */
+.close{padding:clamp(110px,20vh,220px) 0 clamp(64px,10vh,120px);background:#fff}
+.close .say{font-size:clamp(32px,7.6vw,92px);max-width:14em}
+.foot{padding:clamp(48px,8vh,90px) 0 32px}
+.more{display:grid;grid-template-columns:1fr 1fr;gap:28px 24px}
+.more h3{font-size:14px;font-weight:600;color:var(--mute)}
+.more ul{list-style:none;margin-top:8px}
+.more a{display:inline-flex;min-height:40px;align-items:center;font-size:17px;font-weight:500;color:var(--ink)}
+.more a:hover{text-decoration:underline;text-underline-offset:5px}
+.legal{margin-top:48px;padding-top:20px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.5px;color:var(--mute)}
+.legal img{height:18px;width:auto}
+
+@media (min-width:760px){
+  :root{--pad:clamp(28px,5vw,80px)}
+  .nav{height:68px}
+  .hero{min-height:calc(100svh - 68px)}
+  .two{grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);position:relative}
+  .two::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--rule)}
+  .mark-scene{grid-template-columns:auto minmax(0,1fr);gap:clamp(32px,5vw,90px)}
+  .portal-grid{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,110px)}
+  .moment{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:end;gap:clamp(24px,4vw,64px)}
+  .moment:nth-child(even){grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}
+  .moment:nth-child(even) figure{order:-1}
+  .moment figure{width:100%}
+  .more{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1100px){.daylines{grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 40px}}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#main">본문으로 건너뛰기</a>
+<header class="nav" id="nav">
+  <a href="#top" aria-label="에듀영 처음으로"><img src="../assets/logo/eduyoung-inline-color.svg" alt="EduYoung"></a>
+  <a class="btn btn-primary" href="../consult.html">상담사와 이야기하기</a>
+</header>
+
+<main id="main">
+<!-- ① 첫 화면 -->
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="in">
+    <h1 id="h1">호주 유학, 어디서부터?</h1>
+    <form id="ask" autocomplete="off" aria-describedby="askHelp">
+      <p class="say">
+        <span class="w"><span class="slot"><label class="sr-only" for="sWhen">언제부터</label><input id="sWhen" value="2027년 7월" placeholder="언제"></span>부터</span>
+        <span class="w"><span class="slot"><label class="sr-only" for="sCity">어느 도시에서</label><input id="sCity" value="브리즈번" placeholder="어디"></span>에서<span class="chip"><img src="../assets/img/bne/class.jpg" alt="브리즈번의 한 어학원 교실"></span></span>
+        <span class="w"><span class="slot"><label class="sr-only" for="sWhat">무엇을</label><input id="sWhat" value="간호학" placeholder="무엇"></span><span id="obj">을</span></span>
+        <span class="w">공부하고 싶어요.</span>
+      </p>
+      <p class="help" id="askHelp">밑줄 친 곳을 눌러 내 계획으로 바꿔 보세요. 지금은 예시 학생 지민의 계획이에요.</p>
+      <div class="go">
+        <button class="btn btn-teal" type="submit">이 문장으로 여정표 받기</button>
+        <button class="free" type="button" id="freeBtn" aria-expanded="false" aria-controls="free">문장 대신 자유롭게 묻기</button>
+      </div>
+      <div class="freeform" id="free"><label class="sr-only" for="q">자유롭게 질문하기</label><textarea id="q" placeholder="예: 중학생 아이를 골드코스트로 유학 보내고 싶어요"></textarea></div>
+    </form>
+    <p class="who"><img src="../assets/yumi/eduyoung-agent-greeting.svg" alt="">에듀영 AI 상담 · 유미 AI<span>· 1998년 브리즈번에서 시작한 에듀영 상담팀이 이어서 상담해요</span></p>
+    <div class="daylines" aria-label="호주에서의 하루">
+      <p><b>아침</b> 학교 앞 카페에서 Flat white, please.</p>
+      <p><b>오전</b> 조별 과제에서 Can I join your group?</p>
+      <p><b>저녁</b> 수업이 끝나고 See you at six.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ② 지민의 질문과 여정표 -->
+<section class="answer" id="answer" aria-labelledby="ansTitle">
+  <div class="in">
+    <h2 class="sr-only">지민의 질문에 받은 답</h2>
+    <div class="lead"><img src="../assets/yumi/eduyoung-agent-success.svg" alt=""><p>꼭 영어부터 할 필요는 없어요. 성적이 학교 요건에 맞으면 간호학에 바로, 아직이라면 7월에 영어부터 시작해요.<cite>유미 AI · 지민의 질문 “영어 준비부터 해야 할까요?”에 대한 답 · 예시</cite></p></div>
+    <div class="title"><h3 id="ansTitle"></h3><span id="ansMeta"></span></div>
+    <div class="two" id="two"></div>
+    <p class="next" id="next"></p>
+    <div class="acts"><a class="btn btn-primary" href="../itinerary.html">여정표 전체 보기</a><a class="btn btn-ghost" href="#top" data-ask>내 유학 여정표 만들기</a></div>
+    <p class="fine">상담을 신청하기 전에도 전체 여정표를 열어 저장할 수 있어요. 학비, 입학 요건, 개강일은 학교 확인 후 출처와 기준일을 함께 표시해요.</p>
+  </div>
+</section>
+
+<!-- ③ 상담사의 메모 -->
+<section class="note" id="note">
+  <div class="in">
+    <h2 class="h2">상담사는 <span class="nw">‘7월’에</span> 밑줄을 그었어요</h2>
+    <div class="mark-scene">
+      <div class="big7" aria-label="지민 님 여정표의 목표 시기, 2027년 7월"><span class="g">7월<i id="markLine"></i></span><small>지민 님의 브리즈번 유학 여정표 · 목표 시기 2027년 7월</small></div>
+      <div class="said">
+        <blockquote>지민 님, 7월에 간호학 수업을 시작하고 싶으세요? 아니면 그때 브리즈번에 와서 영어부터 준비하는 일정도 괜찮으세요? 어느 쪽인지에 따라 살펴볼 학교가 달라져요.</blockquote>
+        <div class="by"><img id="cImg" alt=""><div><b id="cName"></b><span id="cRole"></span></div></div>
+      </div>
+    </div>
+    <div class="roster">
+      <h3>브리즈번 상담팀</h3>
+      <p>여정표를 보내면 이 중 한 명이 담당 상담사가 되어 상담을 이어가요. 자녀를 보내는 부모님께는 도착한 뒤에도 브리즈번에서 같은 상담팀이 연락을 이어가요.</p>
+      <ul class="names" id="names"></ul>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="#top" data-ask>내 유학 여정표 만들기</a><a class="textlink" href="../consult.html">상담사와 이야기하기</a></div>
+  </div>
+</section>
+
+<!-- ④ 등록 후 -->
+<section class="portal" id="portal">
+  <div class="in portal-grid">
+    <div>
+      <h2 class="h2">지민은 7월 어학 과정으로 시작하기로 했어요</h2>
+      <ol class="ladder">
+        <li><b>상담 전</b><span>7월에 어학 과정을 시작할지, 간호학 과정에 지원할지 비교했어요.</span></li>
+        <li><b>상담 후</b><span>7월 어학 과정 시작을 목표로 브리즈번 학교 두 곳을 비교하기로 했어요.</span></li>
+        <li class="now"><b>등록 후</b><span>담당 상담사가 보낸 학교 비교표와 다음 상담 일정을 학생 포털에서 확인해요.</span></li>
+      </ol>
+      <div class="links"><a class="textlink" href="../portal.html">학생 포털 미리보기 (출시 예정)</a><a class="textlink" href="../notify.html">출시 알림 받기</a></div>
+    </div>
+    <div class="handset">
+      <div class="phone" id="phone"><div class="screen" id="phoneScreen" role="img" aria-label="학생 포털 예시 화면: 지민 님의 여정표, 선택한 경로 7월 어학 과정 후 간호학 지원, 담당 상담사가 보낸 어학원 두 곳 비교표, 다음 상담 화요일 오후 3시 화상"><div class="island"></div></div></div>
+      <p id="phoneCap"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ 선배 후기와 브리즈번에서 보내는 하루 -->
+<section class="voice" id="life">
+  <div class="in">
+    <h2 class="sr-only">선배 후기</h2>
+    <figure>
+      <blockquote>학교 관련 일 뿐만 아니라 외국 생활 관련된 여러 일들을 해결하는데 항상 아낌없이 조언을 해주시고 실질적인 도움도 많이 주셔서 빠르게 호주 생활에 적응하였던 것 같습니다.</blockquote>
+      <cite>조가람<span>QUT · BA. Nursing</span></cite>
+      <p class="who2">실제 학생이 남긴 후기예요. 예시 학생 지민과는 다른 분이에요.</p>
+    </figure>
+  </div>
+</section>
+<section class="day" aria-labelledby="dayTitle">
+  <div class="in">
+    <h2 class="h2" id="dayTitle">브리즈번에서 보내는 하루</h2>
+    <div style="margin-top:clamp(28px,5vh,56px)">
+      <article class="moment"><div><p class="t">아침은<br><i>학교 앞 카페에서</i></p><p>수업 전에 들르는 카페에서 하루가 시작돼요. 주문은 이렇게 해요.</p><p class="en">“Flat white, please.”</p></div><figure><img src="../assets/img/bne/cafe.jpg" alt="카페 창가 자리에서 직원에게 주문하는 학생" loading="lazy"></figure></article>
+      <article class="moment"><div><p class="t">오전에는<br><i>수업과 조별 과제</i></p><p>같은 반 친구들과 조를 짜서 과제를 준비해요. 처음엔 이렇게 물어봐요.</p><p class="en">“Can I join your group?”</p></div><figure><img src="../assets/img/bne/class.jpg" alt="유리벽 너머로 학생들이 둘러앉아 수업을 듣는 교실" loading="lazy"><figcaption>브리즈번의 한 어학원 교실</figcaption></figure></article>
+      <article class="moment"><div><p class="t">저녁엔<br><i>친구들과 약속</i></p><p>수업이 끝나고 친구가 저녁을 같이 먹자고 해요. 여섯 시에 만나기로 했어요.</p><p class="en">“See you at six.”</p></div><figure><img src="../assets/img/bne/evening.jpg" alt="전구 조명이 켜진 야외 테이블에 모인 친구들" loading="lazy"></figure></article>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 마무리 -->
+<section class="close" id="close" aria-labelledby="closeTitle">
+  <div class="in">
+    <h2 class="h2" id="closeTitle">호주에서 어떤 공부를 해보고 싶으세요?</h2>
+    <form id="ask2" autocomplete="off" style="margin-top:clamp(20px,4vh,40px)">
+      <p class="say">
+        <span class="w">나는</span>
+        <span class="w"><span class="slot"><label class="sr-only" for="eWhat">무엇을</label><input id="eWhat" placeholder="공부하고 싶은 것"></span><span id="obj2">을</span></span>
+        <span class="w">공부하고 싶어요.</span>
+      </p>
+      <p class="help">한 칸만 채워도 내 유학 여정표가 만들어져요.</p>
+      <div class="go"><button class="btn btn-teal" type="submit">내 유학 여정표 만들기</button><a class="textlink" href="../consult.html">상담사와 이야기하기</a></div>
+    </form>
+  </div>
+</section>
+<footer class="foot">
+  <div class="in">
+    <nav class="more" id="more" aria-label="더 알아보기">
+      <div><h3>학교 찾아보기</h3><ul><li><a href="#">대학</a></li><li><a href="#">전문대(TAFE)</a></li><li><a href="#">어학원</a></li><li><a href="#">초중고 조기유학</a></li></ul></div>
+      <div><h3>유학 정보</h3><ul><li><a href="#">유학 후 이민</a></li><li><a href="#">워킹홀리데이</a></li><li><a href="#">직업군 리스트</a></li></ul></div>
+      <div><h3>에듀영</h3><ul><li><a href="#">선배 스토리</a></li><li><a href="#">에듀영 소개</a></li><li><a href="../consult.html">상담 신청</a></li></ul></div>
+    </nav>
+    <div class="legal"><img src="../assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span>© 2026 Young Education Centre Pty Ltd · EduYoung 2.0 시안 B, 예시 화면과 샘플 데이터 포함</span></div>
+  </div>
+</footer>
+</main>
+
+<script src="../assets/screens.js?v=20261210a"></script>
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const it = EY.itinerary, team = EY.team;
+
+  /* ② the answer, complete on arrival */
+  $("#ansTitle").textContent = it.title;
+  $("#ansMeta").textContent = it.fields.map(f => f[1]).join(" · ");
+  const heads = ["7월, 어학 과정으로", "7월, 간호학으로 바로"];
+  $("#two").innerHTML = it.options.map((o, i) => `<section class="col"><h4>${heads[i]}</h4><p class="sub">${esc(o)}</p><dl>` +
+    it.compare.map(r => `<div><dt>${esc(r.q)}</dt><dd>${esc(i ? r.b : r.a)}${r.check[i] ? `<br><small>${esc(r.check[i])}</small>` : ""}</dd></div>`).join("") + `</dl></section>`).join("");
+  $("#next").innerHTML = `<b>상담에서 짚어볼 점</b> · ${esc(it.ask)}`;
+
+  /* ③ */
+  const c = team[0];
+  $("#cImg").src = `../assets/img/team/${c.k}.jpg`; $("#cImg").alt = `${c.n} 상담사`;
+  $("#cName").textContent = c.n;
+  $("#cRole").textContent = `${c.area ? c.area + " · " : ""}에듀영 브리즈번 상담팀 · 지민 님의 여정표를 읽고 보낸 첫 메시지 · 시연 예시`;
+  $("#names").innerHTML = team.map(p => `<li><img src="../assets/img/team/${p.k}.jpg" alt="" loading="lazy">${p.n}</li>`).join("");
+
+  /* ④ */
+  const home = EY.screens[0];
+  $("#phoneScreen").insertAdjacentHTML("beforeend", `<div class="app">${home.html.replace(/src="assets\//g, 'src="../assets/')}</div>`);
+  $("#phoneCap").textContent = home.caption;
+
+  /* slots grow with what is typed; the object particle follows the last syllable */
+  const ctx = document.createElement("canvas").getContext("2d");
+  const fit = inp => { const cs = getComputedStyle(inp), fs = parseFloat(cs.fontSize), t = inp.value || inp.placeholder;
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const ls = parseFloat(cs.letterSpacing) || 0;
+    inp.style.setProperty("--w", Math.ceil(ctx.measureText(t).width + ls * t.length + fs * .14) + "px"); };
+  const batchim = w => { const ch = (w || "").trim().slice(-1).charCodeAt(0); return ch >= 0xAC00 && ch <= 0xD7A3 && (ch - 0xAC00) % 28 !== 0; };
+  const slots = $$(".slot input");
+  const particle = { sWhat: "#obj", eWhat: "#obj2" };
+  slots.forEach(i => { fit(i); i.addEventListener("input", () => { fit(i); if (particle[i.id]) $(particle[i.id]).textContent = batchim(i.value || (i.id === "sWhat" ? i.placeholder : "공부")) ? "을" : "를"; }); });
+  document.fonts && document.fonts.ready.then(() => slots.forEach(fit));
+  addEventListener("resize", () => slots.forEach(fit));
+
+  const val = id => $(id).value.trim();
+  $("#freeBtn").addEventListener("click", () => { const f = $("#free"), on = !f.classList.contains("on"); f.classList.toggle("on", on); $("#freeBtn").setAttribute("aria-expanded", on); if (on) $("#q").focus(); });
+  $("#ask").addEventListener("submit", e => {
+    e.preventDefault(); const free = val("#q");
+    if (!free && !val("#sWhat")) { $("#sWhat").focus(); return; }
+    const v = free || `${val("#sWhen") ? val("#sWhen") + "부터 " : ""}${val("#sCity") ? val("#sCity") + "에서 " : ""}${val("#sWhat")}${$("#obj").textContent} 공부하고 싶어요`;
+    EY.saveDraft(EY.buildDraft(v)); location.href = "../itinerary.html?draft=1";
+  });
+  $("#ask2").addEventListener("submit", e => {
+    e.preventDefault(); if (!val("#eWhat")) { $("#eWhat").focus(); return; }
+    EY.saveDraft(EY.buildDraft(`${val("#eWhat")}${$("#obj2").textContent} 공부하고 싶어요`)); location.href = "../itinerary.html?draft=1";
+  });
+  $$("[data-ask]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); setTimeout(() => $("#sWhat").focus({ preventScroll: true }), reduce ? 0 : 700); }));
+  const nav = $("#nav"); addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+  if (!window.gsap || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const up = (t, trig, o = {}) => gsap.from(t, { y: 28, opacity: 0, duration: 1, stagger: .08, ease: "expo.out", scrollTrigger: { trigger: trig, start: "top 84%", once: true }, ...o });
+  gsap.from(".hero .say, .hero .help, .hero .go, .who, .daylines", { y: 24, opacity: 0, duration: 1, stagger: .08, ease: "expo.out", delay: .05 });
+  /* ② the two paths open outward from the dividing line */
+  const cols = $$(".col");
+  gsap.matchMedia().add("(min-width: 760px)", () => {
+    gsap.fromTo(cols[0], { clipPath: "inset(0% 0% 0% 100%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#two", start: "top 80%", once: true } });
+    gsap.fromTo(cols[1], { clipPath: "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: "#two", start: "top 80%", once: true } });
+  });
+  /* ③ the one authored mark: a teal line drawn under ‘7월’, then stillness */
+  gsap.set("#markLine", { scaleX: 0 });
+  ScrollTrigger.create({ trigger: ".big7", start: "top 70%", once: true, onEnter: () => gsap.to("#markLine", { scaleX: 1, duration: 1, ease: "power3.inOut", delay: .3 }) });
+  up(".said", ".mark-scene", { delay: .4 });
+  up(".names li", ".roster", { stagger: .05 });
+  /* ④ */
+  up(".ladder li", ".ladder", { stagger: .12 });
+  gsap.from("#phone", { y: 90, opacity: 0, duration: 1.2, ease: "power3.out", scrollTrigger: { trigger: ".handset", start: "top 85%", once: true } });
+  /* ⑤ */
+  up(".voice blockquote, .voice cite, .voice .who2", ".voice");
+  $$(".moment").forEach(m => up(m.children, m, { stagger: .12 }));
+  /* ⑥ */
+  up(".close .say, .close .help, .close .go", ".close");
+  addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

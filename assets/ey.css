@@ -132,3 +132,8 @@ html{scrollbar-color:#8A8A8E transparent;caret-color:var(--teal)}
 .app-tab span{font-size:10.5px;color:#6E6E73}
 .sr-only:focus{position:fixed;top:8px;left:8px;width:auto;height:auto;clip:auto;white-space:normal;z-index:100;background:#fff;color:var(--ink);padding:10px 14px;border-radius:8px}
 :focus-visible{outline-color:var(--teal-dark)}
+/* readable phone mock (detector: tiny text under 12px) */
+.app-tab span{font-size:11px}
+.app-head .sub{font-size:12px}
+.mini-cmp{font-size:12px}
+.app-btn{font-size:12px}
