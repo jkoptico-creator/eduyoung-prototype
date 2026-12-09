@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에듀영 포털 · 화면 미리보기</title>
 <meta name="claude:search" content="에듀영 학생 포털 화면 미리보기. 휴대폰 목업으로 홈, 여정표, 서류, 상담, 유미 AI, 도착 준비 화면을 보여 주는 화면 미리보기예요.">
-<link rel="stylesheet" href="assets/ey.css?v=20261209d">
+<link rel="stylesheet" href="assets/ey.css?v=20261210a">
 <style>
 body{background:var(--paper)}
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(245,245,247,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
@@ -60,14 +60,14 @@ body{background:var(--paper)}
 
 </main>
 
-<script src="assets/eduyoung-agent.js?v=20261209d"></script>
-<script src="assets/screens.js?v=20261209d"></script>
+<script src="assets/eduyoung-agent.js?v=20261210a"></script>
+<script src="assets/screens.js?v=20261210a"></script>
 <script>
 (() => {
   const S = EY.screens;
   const names = { home: "홈", journey: "여정표", docs: "서류", counsel: "상담", yumi: "유미 AI", arrival: "도착 준비" };
   const desc = {
-    home: "지금 어느 단계인지, 다음에 할 일과 예정된 상담이 바로 보여요.",
+    home: "상담에서 고른 경로와 지금 단계, 상담사가 보낸 자료, 다음 상담 일정이 첫 화면에 있어요.",
     journey: "상담 때 정한 경로가 저장돼요. 끝낸 단계와 남은 단계를 한눈에 봐요.",
     docs: "제출할 서류를 확인하고, 사진을 찍어 바로 올려요.",
     counsel: "담당 상담사와 메시지를 주고받고, 다음 상담 일정을 확인해요.",
@@ -90,7 +90,7 @@ body{background:var(--paper)}
   g.innerHTML = S.map((s, i) => `
     <figure class="shot">
       <div class="phone"><div class="screen" data-start="${i}"></div></div>
-      <figcaption><div class="num">0${i + 1}</div><h3>${names[s.id]}</h3><p>${desc[s.id]}</p></figcaption>
+      <figcaption><h3>${names[s.id]}</h3><p>${desc[s.id]}</p></figcaption>
     </figure>`).join("");
   g.querySelectorAll(".screen").forEach(el => EY.mountPhone(el, { start: +el.dataset.start }));
 })();
