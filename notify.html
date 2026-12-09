@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 포털 출시 알림 · 에듀영</title>
+<meta name="claude:search" content="에듀영 학생 포털 출시 알림 신청 화면 프로토타입. 포털이 열리면 소식을 받을 이메일을 남기는 간단한 양식이에요.">
+<link rel="stylesheet" href="assets/ey.css">
+<style>
+body{background:var(--paper)}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(247,247,247,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.top .wrap{display:flex;align-items:center;gap:14px}
+.top img{height:22px;width:auto}
+.top .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#55555A}
+.top .back svg{width:16px;height:16px}
+.wrap.narrow{width:min(620px,calc(100% - 40px))}
+.head{padding:64px 0 24px}
+.head h1{margin-top:14px;font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:-.035em;line-height:1.15;color:var(--ink)}
+.head p{margin-top:12px;font-size:16px;line-height:1.7;color:#48484C}
+.panel{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05)}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:#48484C}
+input[type=email]{min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:16px;color:var(--ink)}
+input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.agree{margin-top:14px;display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#48484C;line-height:1.6}
+.agree input{width:20px;height:20px;margin-top:2px;accent-color:var(--ink)}
+.row{margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row .btn{min-height:50px;padding:0 24px}
+.fine{font-size:12.5px;color:#6E6E73;line-height:1.6}
+.msg{margin-top:14px;font-size:14.5px;color:var(--ink);min-height:22px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span class="badge badge-sample">프로토타입</span>
+  <a class="back" href="index.html#s-portal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>메인으로</a></div></header>
+<main class="wrap narrow">
+  <section class="head">
+    <span class="badge badge-soon">출시 예정</span>
+    <h1>학생 포털이 열리면 알려드릴게요</h1>
+    <p>등록 후 내 여정표, 필요한 서류, 다음 상담 일정을 확인하는 곳이에요. 이메일을 남겨 주시면 출시 소식만 보내드려요.</p>
+  </section>
+  <form class="panel" id="form" novalidate>
+    <label class="f">이메일<input type="email" name="email" autocomplete="email" required placeholder="name@example.com"></label>
+    <label class="agree"><input type="checkbox" name="ok" required>출시 알림을 받기 위해 이메일을 보관하는 데 동의해요. 알림 외의 용도로 쓰지 않아요.</label>
+    <div class="row"><button class="btn btn-primary" type="submit">알림 신청</button><a class="link-arrow" href="portal.html">포털 화면 미리보기</a></div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="fine">프로토타입이라 실제로 전송되지는 않아요.</p>
+  </form>
+</main>
+<script>
+{
+  const f = document.getElementById("form"), msg = document.getElementById("msg");
+  f.addEventListener("submit", e => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())) { msg.textContent = "이메일 주소를 확인해 주세요."; f.email.focus(); return; }
+    if (!f.ok.checked) { msg.textContent = "알림을 받으려면 동의가 필요해요."; return; }
+    msg.textContent = "신청 내용을 확인했어요. 실제 서비스에서는 포털이 열릴 때 이 주소로 알려드려요.";
+  });
+}
+</script>
+</body>
+</html>

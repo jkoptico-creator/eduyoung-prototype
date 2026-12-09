@@ -4,143 +4,135 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나의 유학 여정표 · 에듀영</title>
-<meta name="claude:search" content="유미 AI 상담 결과로 만든 유학 여정표 예시 페이지. 두 가지 경로를 단계별로 펼쳐 보거나 나란히 비교하고, 상담팀 검토 상태를 확인하는 화면이에요.">
+<title>지민 님의 브리즈번 유학 여정표 · 에듀영</title>
+<meta name="claude:search" content="유미 AI 상담으로 만든 유학 여정표 예시 페이지. 학생이 말한 내용을 정리하고, 어학 과정 후 간호학 지원과 간호학 바로 지원 두 경로의 차이를 표로 비교하며, 공통 절차와 상담 때 확인할 질문, 저장과 상담 신청 버튼이 있어요.">
 <link rel="stylesheet" href="assets/ey.css">
 <style>
 body{background:var(--paper)}
-.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(245,245,247,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
-.top .wrap{display:flex;align-items:center;gap:16px}
+.top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(247,247,247,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
+.top .wrap{display:flex;align-items:center;gap:14px}
 .top img{height:22px;width:auto}
-.top .back{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
-
-.head{padding:64px 0 36px;display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
-.head .headline{margin-top:12px;font-size:clamp(34px,4.6vw,56px)}
-.head .goal{margin-top:12px;font-size:18px;font-weight:700;color:var(--ink)}
-.head .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.head .made{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.head .made b{display:block;font-size:14px;color:var(--ink)} .head .made span{font-size:12.5px;color:var(--muted)}
-
+.top .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#55555A}
+.top .back svg{width:16px;height:16px}
+.head{padding:56px 0 30px;display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap}
+.head h1{font-size:clamp(30px,4vw,52px);font-weight:500;letter-spacing:-.035em;line-height:1.15;color:var(--ink)}
+.head .goal{margin-top:10px;font-size:18px;font-weight:600;color:var(--ink)}
+.head .hint{margin-top:8px;font-size:15px;color:#55555A}
+.made{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:20px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.made b{display:block;font-size:14px;color:var(--ink)} .made span{font-size:12.5px;color:#6E6E73}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start;padding-bottom:120px}
+.col{display:flex;flex-direction:column;gap:16px}
 .panel{background:#fff;border-radius:var(--radius);padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05)}
 .panel h2{font-size:18px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
-.panel .sub{font-size:13.5px;color:var(--muted);margin-top:4px}
-
-/* summary chips */
-.summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.summary span{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--surface);font-size:14px;color:var(--text)}
-.summary span b{color:var(--ink);font-weight:700}
-
-/* path switcher */
-.switch{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--surface);margin-top:28px}
-.switch button{height:40px;padding:0 18px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--muted)}
-.switch button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.compare-btn{margin-left:10px;font-size:14px;font-weight:700;color:var(--teal-dark)}
-
-/* timeline */
-.timeline{list-style:none;margin-top:22px;position:relative}
-.timeline::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(#6CBC88,#3DB8BB);opacity:.3}
-.step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;padding:6px 0}
-.step .dot{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;background:#fff;color:var(--teal-dark);box-shadow:inset 0 0 0 2px var(--teal)}
-.step.goal .dot{background:var(--grad);color:#fff;box-shadow:none}
-.step details{border-radius:18px;background:var(--surface);transition:background .2s}
-.step details[open]{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
-.step summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:16px;font-weight:700;color:var(--ink)}
-.step summary::-webkit-details-marker{display:none}
-.step summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid #A1A1A6;border-bottom:2px solid #A1A1A6;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
-.step details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
-.step .body{padding:0 16px 16px;font-size:14.5px;color:var(--muted);line-height:1.7}
-.step .who{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:rgba(45,184,188,.1);padding:3px 9px;border-radius:999px}
-.step .person{font-size:12.5px;font-weight:700;color:#A8432C;background:rgba(232,115,90,.1);padding:3px 9px;border-radius:999px}
-.when-chip{font-size:12.5px;font-weight:500;color:var(--muted)}
-
-.compare{display:none;margin-top:22px}
-.compare.on{display:block}
-.timeline-wrap.off{display:none}
-
-/* side */
+.panel .sub{font-size:13.5px;color:#55555A;margin-top:4px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.said{margin-top:12px;font-size:15.5px;line-height:1.7;color:var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.facts span{display:inline-flex;gap:6px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--surface);font-size:14px;color:#48484C}
+.facts span b{color:var(--ink);font-weight:600}
+.edit{display:none;margin-top:14px;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.edit.on{display:grid}
+.edit label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:600;color:#55555A}
+.edit input{height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:16px;color:var(--ink);background:#fff}
+.edit input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.edit .row{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.edit .row small{font-size:12.5px;color:#6E6E73}
+.cmp{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;line-height:1.6}
+.cmp th,.cmp td{padding:14px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp thead th{border-top:0;font-size:13px;color:var(--ink);font-weight:700}
+.cmp thead th:not(:first-child){padding:10px;background:var(--surface);border-radius:12px 12px 0 0}
+.cmp tbody th{width:26%;font-weight:600;color:var(--ink)}
+.cmp td{color:#3A3A3C}
+.chk-tag{display:inline-block;margin-top:6px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(232,115,90,.12);color:#A8432C}
+.src{margin-top:12px;font-size:12.5px;color:#6E6E73;line-height:1.6}
+.steps{list-style:none;margin-top:14px;counter-reset:s;display:grid;gap:8px}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface);font-size:15px;color:var(--ink)}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink);box-shadow:inset 0 0 0 1.5px #8E8E93}
+.open{list-style:none;margin-top:12px;display:grid;gap:10px}
+.open li{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;color:var(--ink)}
+.open li .btn{min-height:38px;padding:0 14px;font-size:13.5px}
 .side{display:flex;flex-direction:column;gap:16px;position:sticky;top:76px}
-.review .status{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px;border-radius:16px;background:var(--surface)}
-.review .status{flex-wrap:wrap}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .btn{width:100%}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair button{height:46px;border-radius:14px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink)}
+.pair button:hover{background:#ECECEF}
+.toast{min-height:20px;font-size:13px;color:var(--ink)}
+.review .status{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px;border-radius:16px;background:var(--surface);flex-wrap:wrap}
 .team-faces{display:flex}
 .team-faces img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 22%;margin-left:-10px;box-shadow:0 0 0 2.5px var(--surface)}
 .team-faces img:first-child{margin-left:0}
-.review .assign{margin-top:12px;font-size:13.5px;line-height:1.6;color:var(--muted)}
-.review .status b{display:block;font-size:15px;color:var(--ink)} .review .status span{font-size:13px;color:var(--muted)}
-.review .steps{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:8px;font-size:14px}
-.review .steps li{display:flex;gap:10px;align-items:center}
-.actions{display:flex;flex-direction:column;gap:10px}
-.actions .btn{width:100%}
-.share{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.share button{height:44px;border-radius:14px;background:var(--surface);font-size:14px;font-weight:700;color:var(--ink)}
-.ask{display:flex;gap:12px;align-items:center}
-.ask p{font-size:14px;color:var(--text)}
-.ask a{display:inline-block;margin-top:6px}
-.fine{font-size:12.5px;color:var(--muted);line-height:1.6}
+.review .status b{display:block;font-size:15px;color:var(--ink)} .review .status span{font-size:13px;color:#55555A}
+.review p{margin-top:12px;font-size:13.5px;line-height:1.6;color:#55555A}
+.fine{font-size:12.5px;color:#6E6E73;line-height:1.6}
 @media (max-width:980px){.layout{grid-template-columns:1fr}.side{position:relative;top:0}}
-@media print{.top,.side .actions,.side .ask,.switch,.compare-btn{display:none}.layout{grid-template-columns:1fr}body{background:#fff}.panel{box-shadow:none;border:1px solid #ddd}}
+@media (max-width:640px){
+  .cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:1fr;gap:6px;padding:12px 0;border-top:1px solid var(--line)}
+  .cmp th,.cmp td{border:0;padding:0}.cmp tbody th{width:auto}
+  .cmp td::before{content:attr(data-l);display:block;font-size:12px;font-weight:700;color:#6E6E73;margin-bottom:2px}
+  .edit{grid-template-columns:1fr}
+}
+@media print{.top,.side .actions,.side .ask,#editBtn,.edit{display:none!important}.layout{grid-template-columns:1fr}body{background:#fff}.panel{box-shadow:none;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span class="badge badge-sample">예시</span><a class="back" href="index.html#yumi">← 메인으로</a></div></header>
+<header class="top"><div class="wrap"><img src="assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span class="badge badge-sample">예시</span>
+  <a class="back" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>메인으로</a></div></header>
 
 <main class="wrap">
   <section class="head">
     <div>
-      <h1 class="headline">지민 님의 유학 여정표</h1>
+      <h1 id="title"></h1>
       <div class="goal" id="goal"></div>
-      <div class="badges"><span class="badge badge-draft">초안 · 상담사 검토 후 확정</span><span class="badge badge-sample">샘플 데이터</span></div>
+      <p class="hint">두 경로의 입학 조건과 예상 시작 시기를 비교해 보세요.</p>
     </div>
-    <div class="made"><eduyoung-agent state="success" size="44"></eduyoung-agent><div><b>유미 AI가 만들었어요</b><span>대화 5번 · 경로 2개</span></div></div>
+    <div class="made"><eduyoung-agent state="success" size="44"></eduyoung-agent><div><b>유미 AI와의 대화로 만든 여정표</b><span>상담 예약 전에 먼저 받아보는 결과예요</span></div></div>
   </section>
 
   <div class="layout">
-    <div>
+    <div class="col">
       <section class="panel" aria-labelledby="sumTitle">
-        <h2 id="sumTitle">대화에서 정리한 내용</h2>
-        <p class="sub">유미 AI가 대화를 바탕으로 정리했어요. 틀린 부분은 상담 때 고치면 돼요.</p>
-        <div class="summary">
-          <span>관심 분야 <b>간호</b></span><span>지금 <b>서울</b></span><span>학력 <b>대학 졸업</b></span>
-          <span>영어 <b>아직 자신 없음</b></span><span>희망 도시 <b>브리즈번</b></span><span>출발 목표 <b>2027년 7월</b></span>
-        </div>
+        <div class="ph"><h2 id="sumTitle">말씀해 주신 내용을 이렇게 정리했습니다.</h2><button class="btn btn-ghost" type="button" id="editBtn" style="min-height:38px;padding:0 16px;font-size:14px">내 정보 수정</button></div>
+        <p class="said" id="said"></p>
+        <div class="facts" id="facts"></div>
+        <form class="edit" id="edit"></form>
+      </section>
 
-        <div style="display:flex;align-items:center;flex-wrap:wrap">
-          <div class="switch" role="tablist" aria-label="경로 선택" id="switch">
-            <button role="tab" aria-selected="true" data-p="0">경로 A · 영어 먼저</button>
-            <button role="tab" aria-selected="false" data-p="1">경로 B · 바로 과정</button>
-          </div>
-          <button class="compare-btn" id="cmpBtn" type="button" style="margin-top:28px">나란히 비교하기</button>
-        </div>
+      <section class="panel" aria-labelledby="cmpTitle">
+        <h2 id="cmpTitle">선택에 따라 달라지는 것</h2>
+        <p class="sub">두 경로 모두 상담, 입학 신청, 비자, 출국 준비를 거쳐요. 공통 절차는 아래에 따로 정리했어요.</p>
+        <table class="cmp" id="cmp"></table>
+        <p class="src">학비, 입학 요건, 개강일은 학교에서 확인한 뒤 출처와 기준일을 함께 표시해요. 이 여정표의 해당 항목은 아직 확인 전이라 ‘확인 필요’로 표시했어요.</p>
+      </section>
 
-        <div class="timeline-wrap" id="tlWrap"><ol class="timeline" id="timeline"></ol></div>
-        <div class="compare" id="compare"><div class="itin-paths" id="cmpPaths"></div></div>
+      <section class="panel" aria-labelledby="comTitle">
+        <h2 id="comTitle">두 경로에 공통인 절차</h2>
+        <ol class="steps" id="common"></ol>
+      </section>
+
+      <section class="panel" aria-labelledby="openTitle">
+        <h2 id="openTitle">상담 때 확인할 항목</h2>
+        <p class="sub">대화에서 나온 질문 중, 학교나 개인 상황에 따라 답이 달라지는 것들이에요.</p>
+        <ul class="open" id="open"></ul>
       </section>
     </div>
 
     <aside class="side">
+      <section class="panel actions" aria-label="여정표 저장과 상담">
+        <a class="btn btn-primary" href="consult.html?with=itinerary">이 두 경로를 상담사와 비교하기</a>
+        <div class="pair"><button type="button" id="saveBtn">여정표 저장</button><button type="button" onclick="print()">PDF로 저장</button></div>
+        <a class="btn btn-ghost" href="index.html#top">유미 AI에게 더 물어보기</a>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        <p class="fine">등록한 학생은 여정표가 학생 포털로 이어져요. 등록 전에는 ‘여정표 저장’이나 PDF로 보관할 수 있어요.</p>
+      </section>
+
       <section class="panel review" aria-labelledby="revTitle">
-        <h2 id="revTitle">상담사 검토</h2>
-        <div class="status"><div class="team-faces"><img src="assets/img/team/simon.jpg" alt="Simon 상담사"><img src="assets/img/team/jane.jpg" alt="Jane 상담사"><img src="assets/img/team/harry.jpg" alt="Harry 상담사"><img src="assets/img/team/jimmy.jpg" alt="Jimmy 상담사"><img src="assets/img/team/tevin.jpg" alt="Tevin 상담사"></div><div><b>에듀영 상담팀</b><span>Simon · Jane · Harry · Jimmy · Tevin</span></div></div>
-        <p class="assign">보내 주시면 담당 상담사가 정해지고, 그 상담사가 직접 검토해요.</p>
-        <ul class="steps">
-          <li><span class="chk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg></span>유미 AI가 초안 작성</li>
-          <li><span class="chk now"></span>담당 상담사 검토</li>
-          <li><span class="chk todo"></span>상담에서 함께 확정</li>
-        </ul>
+        <h2 id="revTitle">함께 검토할 상담팀</h2>
+        <div class="status"><div class="team-faces" id="faces"></div><div><b>브리즈번 에듀영 상담팀</b><span id="names"></span></div></div>
+        <p>상담을 신청할 때 담당자와 공유할 내용을 직접 선택할 수 있어요. 공유한 여정표를 읽은 상담사가 이어서 연락드려요.</p>
       </section>
 
-      <section class="panel actions" aria-label="여정표 보내기">
-        <button class="btn btn-primary" type="button">상담사에게 보내기</button>
-        <button class="btn btn-ghost" type="button">포털에 저장</button>
-        <div class="share"><button type="button" onclick="print()">PDF로 저장</button><button type="button">카카오톡 공유</button></div>
-      </section>
-
-      <section class="panel ask">
-        <eduyoung-agent state="idle" size="48"></eduyoung-agent>
-        <div><p>여정표에서 궁금한 단계가 있나요?</p><a class="link-arrow" href="index.html#yumi">유미 AI에게 물어보기</a></div>
-      </section>
-
-      <p class="fine">이 여정표는 상담을 돕기 위한 초안이에요. 학교, 입학 조건, 비자처럼 개인 상황에 따라 달라지는 내용은 담당 상담사가 직접 확인해 드려요.</p>
+      <p class="fine">이 여정표는 상담을 준비하기 위한 자료예요. 학교, 입학 조건, 비자처럼 개인 상황에 따라 달라지는 내용은 담당 상담사가 직접 확인해 드려요.</p>
     </aside>
   </div>
 </main>
@@ -148,51 +140,48 @@ body{background:var(--paper)}
 <script src="assets/eduyoung-agent.js"></script>
 <script src="assets/screens.js"></script>
 <script>
-(() => {
-  const it = EY.itinerary;
-  document.getElementById("goal").textContent = it.goal;
+{
+  const $ = s => document.querySelector(s);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const it = EY.itinerary, KEY = "ey-itinerary-facts-v1";
+  let facts = it.facts.map(f => f.slice());
+  try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(saved) && saved.length === facts.length) facts = saved; } catch (e) {}
 
-  // plain-language detail for each step (no durations, costs, requirements or legal claims)
-  const detail = {
-    "무료 상담": "지금 상황과 목표를 상담사와 편하게 이야기해요. 유미 AI와 나눈 대화를 바탕으로 시작해요.",
-    "영어 수준 확인": "지금 영어 실력을 확인하고, 어디서 시작하면 좋을지 같이 찾아요.",
-    "어학원 선택, 입학 신청": "상담사와 어학원을 비교해서 고르고, 입학 신청은 에듀영이 함께 진행해요.",
-    "과정 선택, 입학 신청": "관심 분야에 맞는 과정을 상담사와 비교해서 고르고, 입학 신청은 에듀영이 함께 진행해요.",
-    "입학 허가": "학교에서 입학 허가를 받으면 다음 단계로 넘어가요.",
-    "비자 준비": "비자는 개인 상황에 따라 달라요. 필요한 내용은 담당 상담사가 직접 확인해 드려요.",
-    "출국 준비": "항공권, 숙소, 보험을 하나씩 챙겨요. 포털의 도착 준비 체크리스트로 확인할 수 있어요.",
-    "출국, 어학 과정 시작": "호주에 도착하면 어학 과정을 시작해요. 도착한 뒤에도 현지에서 도와드려요.",
-    "출국, 본 과정 시작": "호주에 도착하면 본 과정을 시작해요. 도착한 뒤에도 현지에서 도와드려요.",
-    "본 과정 진학": "어학 과정을 마치고 본 과정으로 이어가요."
-  };
+  $("#title").textContent = it.title;
+  $("#goal").textContent = it.goal;
+  $("#said").textContent = it.summary;
+  const renderFacts = () => { $("#facts").innerHTML = facts.map(([k, v]) => `<span>${esc(k)} <b>${esc(v)}</b></span>`).join(""); };
+  renderFacts();
 
-  const tl = document.getElementById("timeline");
-  function render(pi) {
-    const p = it.paths[pi];
-    tl.innerHTML = p.steps.map((s, i) => `
-      <li class="step ${s.goal ? "goal" : ""}">
-        <span class="dot">${s.goal ? "★" : i + 1}</span>
-        <details ${i === 0 ? "open" : ""}>
-          <summary>${s.t}${s.t === "비자 준비" ? `<span class="person">상담사 확인</span>` : s.who ? `<span class="who">${s.who}</span>` : ""}${i === 0 ? `<span class="when-chip">가장 먼저</span>` : ""}${s.goal ? `<span class="when-chip">2027년 7월 목표</span>` : ""}</summary>
-          <div class="body">${detail[s.t] || ""}</div>
-        </details>
-      </li>`).join("");
-  }
-  render(0);
-
-  const sw = document.getElementById("switch"), wrap = document.getElementById("tlWrap"), cmp = document.getElementById("compare"), cmpBtn = document.getElementById("cmpBtn");
-  sw.addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    sw.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b));
-    render(+b.dataset.p); wrap.classList.remove("off"); cmp.classList.remove("on"); cmpBtn.textContent = "나란히 비교하기";
+  /* 내 정보 수정: edit the summary in place */
+  const edit = $("#edit");
+  edit.innerHTML = facts.map(([k, v], i) => `<label>${esc(k)}<input name="f${i}" value="${esc(v)}"></label>`).join("") +
+    `<div class="row"><button class="btn btn-primary" type="submit" style="min-height:40px;padding:0 18px;font-size:14px">저장</button><button class="btn btn-ghost" type="button" id="cancel" style="min-height:40px;padding:0 18px;font-size:14px">취소</button><small>수정한 내용은 상담 신청 때 함께 공유돼요.</small></div>`;
+  $("#editBtn").addEventListener("click", () => { edit.classList.toggle("on"); if (edit.classList.contains("on")) edit.querySelector("input").focus(); });
+  $("#cancel").addEventListener("click", () => edit.classList.remove("on"));
+  edit.addEventListener("submit", e => {
+    e.preventDefault();
+    facts = facts.map(([k], i) => [k, edit.elements["f" + i].value.trim() || "-"]);
+    try { localStorage.setItem(KEY, JSON.stringify(facts)); } catch (err) {}
+    renderFacts(); edit.classList.remove("on"); $("#toast").textContent = "정리한 내용을 수정했어요.";
   });
-  document.getElementById("cmpPaths").innerHTML = it.paths.map(p => EY.pathHTML(p)).join("");
-  cmpBtn.addEventListener("click", () => {
-    const on = !cmp.classList.contains("on");
-    cmp.classList.toggle("on", on); wrap.classList.toggle("off", on);
-    cmpBtn.textContent = on ? "하나씩 보기" : "나란히 비교하기";
+
+  /* comparison: only what differs between the two paths */
+  $("#cmp").innerHTML = `<thead><tr><th>지민 님이 궁금한 점</th><th>${esc(it.options[0])}</th><th>${esc(it.options[1])}</th></tr></thead><tbody>` +
+    it.compare.map(r => `<tr><th>${esc(r.q)}</th><td data-l="${esc(it.options[0])}">${esc(r.a)}${r.check[0] ? `<br><span class="chk-tag">${esc(r.check[0])}</span>` : ""}</td><td data-l="${esc(it.options[1])}">${esc(r.b)}${r.check[1] ? `<br><span class="chk-tag">${esc(r.check[1])}</span>` : ""}</td></tr>`).join("") + "</tbody>";
+  $("#common").innerHTML = it.common.map(s => `<li>${esc(s)}</li>`).join("");
+  $("#open").innerHTML = it.open.map(s => /비자/.test(s)
+    ? `<li><span>${esc(s)}</span><a class="btn btn-ghost" href="consult.html?topic=visa">이민 상담 전문가와 연결</a></li>`
+    : `<li><span>${esc(s)}</span><span class="chk-tag">학교 확인 필요</span></li>`).join("");
+
+  $("#faces").innerHTML = EY.team.map(p => `<img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사">`).join("");
+  $("#names").textContent = EY.team.map(p => p.n).join(" · ");
+
+  $("#saveBtn").addEventListener("click", () => {
+    try { localStorage.setItem("ey-itinerary-saved", new Date().toLocaleString("ko-KR")); $("#toast").textContent = "이 브라우저에 여정표를 저장했어요. 다른 기기에서도 보려면 PDF로 저장하세요."; }
+    catch (e) { $("#toast").textContent = "이 브라우저에서는 저장할 수 없어요. PDF로 저장해 주세요."; }
   });
-})();
+}
 </script>
 </body>
 </html>

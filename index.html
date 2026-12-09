@@ -4,28 +4,33 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>에듀영 | 호주 유학, 처음부터 함께해요</title>
-<meta name="claude:search" content="에듀영 호주 유학 홈페이지 프로토타입. 스크롤하면 장면이 이어지며 호주 유학 준비부터 생활까지 보여 주고, 유미 AI 상담 예시와 여정표, 출시 예정인 학생 포털 화면, 에듀영 상담팀을 소개해요. 흑백 바탕에 큰 한글 타이포그래피와 움직이는 마스코트가 있는 스크롤 스토리 랜딩 페이지예요.">
-<meta name="description" content="1998년 브리즈번에서 시작한 호주 유학 에듀영. 유미 AI와 나만의 유학 여정표를 만들어 보세요.">
+<title>에듀영 | 호주 유학, 내 상황에선 어떤 선택이 가능할까요?</title>
+<meta name="claude:search" content="에듀영 호주 유학 홈페이지 프로토타입. 방문자가 자기 상황을 질문하면 유미 AI가 답하고 두 경로를 비교하는 유학 여정표를 만들어 주며, 그 여정표를 읽은 브리즈번 상담팀이 상담을 이어가는 흐름을 스크롤 장면으로 보여 줘요. 흑백 바탕에 큰 한글 타이포그래피, 호주 현지 사진, 상담사 사진이 있는 랜딩 페이지예요.">
 <link rel="stylesheet" href="assets/ey.css">
 <style>
 :root{--pad:clamp(20px,3.2vw,48px);--inset:clamp(8px,1vw,14px)}
 body{background:var(--paper);color:var(--ink);overflow-x:hidden}
-.mega{font-size:clamp(54px,10.4vw,172px);font-weight:500;line-height:1.02;letter-spacing:-.04em;color:var(--ink)}
-.big{font-size:clamp(46px,8.6vw,150px);font-weight:500;line-height:1.06;letter-spacing:-.04em}
-.say{font-size:clamp(38px,6.8vw,120px);font-weight:500;line-height:1.1;letter-spacing:-.04em}
-.small{font-size:15px;line-height:1.6;color:#55555A;max-width:22em}
+.big{font-size:clamp(40px,6.4vw,112px);font-weight:500;line-height:1.08;letter-spacing:-.04em}
+.say{font-size:clamp(34px,5vw,84px);font-weight:500;line-height:1.12;letter-spacing:-.04em}
+.small{font-size:15px;line-height:1.65;color:#55555A;max-width:32em}
 .dark .small{color:#A1A1A6}
 .w{display:inline-block}
 .light{background:var(--paper)}
 .dark{background:var(--night);color:#F5F5F7;margin:0 var(--inset);border-radius:32px;overflow:hidden}
-.dark .mega,.dark .big,.dark .say{color:#F5F5F7}
+.dark .big,.dark .say{color:#F5F5F7}
+.lit .w{color:#C8C8CC}
+.dark .lit .w{color:#3A3A3C}
+.btn{white-space:nowrap}
+.btn-teal{background:var(--teal);color:var(--ink)} .btn-teal:hover{background:#4CC6C9}
+.dark .btn-primary{background:#F5F5F7;color:var(--ink)} .dark .btn-primary:hover{background:#fff}
+.dark .btn-ghost{color:#F5F5F7}
+.dark .link-arrow{color:#F5F5F7}
 
-/* chrome: nav, bottom bar, side tab (difference blend reads on both fields) */
+/* chrome */
 .nav{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:18px var(--pad) 26px;pointer-events:none;color:var(--ink);transition:color .25s;background:linear-gradient(to bottom,rgba(247,247,247,.94) 40%,rgba(247,247,247,0))}
-body.nav-dark .nav{background:linear-gradient(to bottom,rgba(11,11,12,.94) 45%,rgba(11,11,12,0))}
+body.nav-dark .nav{color:#F5F5F7;background:linear-gradient(to bottom,rgba(11,11,12,.94) 45%,rgba(11,11,12,0))}
 body.nav-media .nav,body.bar-media .bar{background:none}
-.nav .rev{display:none} body.nav-dark .nav{color:#F5F5F7} body.nav-dark .nav .col{display:none} body.nav-dark .nav .rev{display:block}
+.nav .rev{display:none} body.nav-dark .nav .col{display:none} body.nav-dark .nav .rev{display:block}
 .nav>*{pointer-events:auto}
 .nav img{height:20px;width:auto}
 .nav .menu-btn{display:flex;align-items:center;gap:10px;color:inherit;font-size:14px;font-weight:500}
@@ -33,110 +38,143 @@ body.nav-media .nav,body.bar-media .bar{background:none}
 .bar{position:fixed;inset:auto 0 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad) 14px;font-size:12.5px;font-weight:500;color:var(--ink);pointer-events:none;background:linear-gradient(to top,rgba(247,247,247,.96) 45%,rgba(247,247,247,0));transition:color .25s}
 body.bar-dark .bar{color:#F5F5F7;background:linear-gradient(to top,rgba(11,11,12,.9) 45%,rgba(11,11,12,0))}
 .bar .l span+span::before{content:"·";margin:0 8px;opacity:.7}
-.bar .r{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.bar .r{display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums;margin-left:auto}
 .bar .track{width:clamp(70px,12vw,160px);height:1px;background:currentColor;opacity:.3;position:relative}
 .bar .fill{position:absolute;inset:0 auto 0 0;width:0;background:currentColor}
-.bar .r{margin-left:auto}
 .bar .pct{min-width:3ch;text-align:right}
 .sidetab{position:fixed;right:0;top:50%;z-index:61;transform:translateY(-50%);writing-mode:vertical-rl;padding:16px 10px;border-radius:12px 0 0 12px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;letter-spacing:.02em;display:flex;align-items:center;gap:8px;transition:padding .25s var(--ease)}
 .sidetab:hover{padding-right:16px}
 .sidetab i{width:6px;height:6px;border-radius:50%;background:#F5F5F7}
 @media (max-width:640px){.bar .l{display:none}.sidetab{display:none}}
 
-/* 유미 AI, the one travelling object */
+/* 유미 AI: appears where questions are asked and answers arrive */
 .yu{display:none;position:absolute;z-index:40;pointer-events:none}
-.yu.live{display:block;position:fixed;left:0;top:0;right:auto;width:var(--yb,400px);height:var(--yb,400px);transform-origin:0 0;will-change:transform}
-eduyoung-agent>img{display:block;width:100%;height:100%}
-.yu-tilt{width:100%;height:100%;perspective:none}
+.yu.live{display:block;position:fixed;left:0;top:0;width:var(--yb,400px);height:var(--yb,400px);transform-origin:0 0;will-change:transform}
 .yu eduyoung-agent{--eya-size:100%;width:100%;height:100%;display:block}
-
-/* O ring: the recurring shape (logo O) */
-.oring{position:absolute;aspect-ratio:1;border-radius:50%;pointer-events:none}
-.oring::before{content:"";position:absolute;inset:0;border-radius:50%;padding:2px;background:linear-gradient(90deg,#6CBC88,#3DB8BB);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+eduyoung-agent>img{display:block;width:100%;height:100%}
 
 /* S1 hero */
-.hero{position:relative;height:100vh;height:100svh;overflow:hidden}
-.hero-copy{position:absolute;left:var(--pad);bottom:clamp(64px,11vh,120px);width:min(44vw,720px);z-index:2}
-.hero .mega{font-size:clamp(54px,7.8vw,136px)}
-.hero-team{position:absolute;right:calc(var(--pad) + 52px);top:50%;transform:translateY(-50%);width:min(44vw,640px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 14px;z-index:1}
-.hero-team figure{grid-column:span 2;min-width:0}
-.hero-team figure:nth-child(4){grid-column:2/span 2}.hero-team figure:nth-child(5){grid-column:4/span 2}
-.hero-team figure:nth-child(2){transform:translateY(-3vh)}
-.hero-team img{width:100%;aspect-ratio:3/3.7;object-fit:cover;border-radius:18px;background:#E5E5EA}
-.hero-team figcaption{margin-top:8px;font-size:13px;font-weight:600;color:var(--ink)}
-.hero-team-cap{grid-column:1/-1;text-align:right;font-size:13px;color:#55555A}
-.hero .small{margin-top:26px}
-.hero-cta{margin-top:24px}
-.hero .ask{margin-top:12px}
-.ask{margin-top:22px;display:flex;align-items:center;gap:6px;width:min(460px,100%);height:56px;padding:6px 6px 6px 22px;border-radius:999px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 30px -12px rgba(0,0,0,.18);transition:box-shadow .25s}
-.ask:focus-within{box-shadow:0 0 0 2px var(--teal),0 12px 30px -12px rgba(0,0,0,.18)}
-.ask input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
-.ask input::placeholder{color:#6E6E73}
-.dark .ask input::placeholder{color:#A1A1A6}
-.ask button{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:var(--ink);transition:background .2s,transform .2s var(--ease)}
-.ask button:hover{background:#4CC6C9} .ask button:active{transform:scale(.94)}
-.ask button svg{width:18px;height:18px}
-.dark .ask{background:#2C2C2E;box-shadow:none} .dark .ask input{color:#F5F5F7}
-.textlink{display:inline-flex;margin-top:16px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;color:var(--ink)}
-.dark .textlink{color:#F5F5F7}
-.curtain{position:absolute;inset:0;z-index:5;background:var(--night);transform:translateY(100%);border-radius:32px 32px 0 0}
-@media (max-width:760px){.hero-copy{width:auto;right:var(--pad);bottom:84px}.hero .mega{font-size:clamp(46px,13vw,64px)}.hero-team{top:78px;left:var(--pad);right:var(--pad);transform:none;width:auto;display:flex;gap:7px}.hero-team figure{transform:none!important;flex:1}.hero-team img{aspect-ratio:3/4;border-radius:12px}.hero-team figcaption{font-size:11px;margin-top:6px}.hero-team-cap{position:static;grid-column:1/-1;display:none}}
+.hero{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;padding:96px var(--pad) 72px}
+.hero h1{font-size:clamp(36px,4.4vw,74px);font-weight:500;line-height:1.12;letter-spacing:-.04em;color:var(--ink);max-width:12em}
+.hero .lede{margin-top:22px;font-size:clamp(16px,1.2vw,18px);line-height:1.7;color:#48484C;max-width:30em}
+.asker{margin-top:30px;max-width:560px}
+.ask-label{display:flex;align-items:center;gap:10px;min-height:40px;padding-left:46px;font-size:14px;font-weight:600;color:var(--ink)}
+.ask{margin-top:8px;display:flex;align-items:flex-end;gap:8px;padding:8px 8px 8px 20px;border-radius:24px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.04),0 14px 34px -14px rgba(0,0,0,.22);transition:box-shadow .25s}
+.ask:focus-within{box-shadow:0 0 0 2px var(--teal),0 14px 34px -14px rgba(0,0,0,.22)}
+.ask textarea{flex:1;min-width:0;min-height:52px;max-height:160px;resize:none;border:0;outline:0;background:none;font:inherit;font-size:16px;line-height:1.5;padding:10px 0;color:var(--ink)}
+.ask textarea::placeholder{color:#6E6E73}
+.ask .btn{flex:none;min-height:44px;padding:0 18px;font-size:15px}
+@media (max-width:560px){.ask{flex-direction:column;align-items:stretch;padding:8px 8px 8px 16px}.ask textarea{min-height:76px}.ask .btn{width:100%}}
+.ask-links{margin-top:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:15px}
+.hscene{position:relative;display:grid;gap:18px}
+.photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.3;background:#d9dde0}
+.photo img{width:100%;height:100%;object-fit:cover;transform-origin:60% 40%}
+.photo .place{position:absolute;left:18px;top:16px;font-size:12.5px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.preview{position:absolute;left:-36px;top:34%;width:min(320px,70%);padding:18px 18px 16px;border-radius:20px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.06),0 24px 48px -20px rgba(0,0,0,.28)}
+.preview .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.preview h3{font-size:15px;font-weight:600;color:var(--ink)}
+.preview .tag{font-size:11.5px;color:#6E6E73}
+.preview dl{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13.5px}
+.preview dt{color:#6E6E73} .preview dd{color:var(--ink);font-weight:500}
+.preview .opts{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.preview .opts span{display:block;padding:7px 10px;border-radius:10px;background:var(--surface);font-size:13px;color:var(--ink)}
+.preview .link-arrow{margin-top:12px;font-size:13.5px}
+.teamrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.faces-lg{display:flex}
+.faces-lg img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 22%;margin-left:-12px;box-shadow:0 0 0 3px var(--paper)}
+.faces-lg img:first-child{margin-left:0}
+.teamrow p{font-size:14px;font-weight:600;color:var(--ink);line-height:1.4}
+.teamrow p span{display:block;font-weight:500;color:#6E6E73;font-size:13px}
+.teamrow .btn{margin-left:auto}
+.curtain{position:absolute;inset:0;z-index:5;background:var(--night);transform:translateY(101%);border-radius:32px 32px 0 0;pointer-events:none}
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:88px;gap:48px}
+  .curtain{display:none}
+  .preview{position:relative;left:auto;top:auto;width:auto;margin-top:-56px;margin-inline:14px}
+  .teamrow{margin-top:6px}
+  .teamrow .btn{margin-left:0}
+}
 
-/* S2 statement inside the O */
-.stmt{position:relative;height:100vh;height:100svh;display:grid;place-items:center;text-align:center;margin-top:-1px}
-.stmt .oring{width:min(78vh,86vw);left:50%;top:50%;transform:translate(-50%,-50%);opacity:.22}
-.stmt p{position:relative;max-width:12em;padding:0 var(--pad)}
-.lit .w{color:#3A3A3C}
-.light .lit .w{color:#C8C8CC}
+/* S2 question → itinerary */
+.ask-scene{position:relative}
+.ask-pin{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding:96px var(--pad) 80px}
+.ask-scene h2{font-size:clamp(30px,3.6vw,58px);font-weight:500;line-height:1.16;letter-spacing:-.035em;color:#F5F5F7;max-width:13em}
+.ask-scene .small{margin-top:16px}
+.dialog{margin-top:30px;display:flex;flex-direction:column;gap:12px;max-width:560px}
+.dialog .m{max-width:90%;padding:13px 17px;border-radius:20px;font-size:clamp(14.5px,1.05vw,16px);line-height:1.6}
+.dialog .who{display:block;font-size:12px;font-weight:600;margin-bottom:4px;opacity:.7}
+.dialog .me{align-self:flex-end;background:#F5F5F7;color:var(--ink);border-bottom-right-radius:6px}
+.dialog .yu-m{align-self:flex-start;background:#2C2C2E;color:#F5F5F7;border-bottom-left-radius:6px}
+.card{position:relative;padding:clamp(18px,2vw,28px);border-radius:24px;background:#1C1C1E;color:#E5E5EA}
+.card .t{font-size:clamp(19px,1.6vw,24px);font-weight:600;letter-spacing:-.02em;color:#F5F5F7}
+.card .g{margin-top:4px;font-size:14px;color:#A1A1A6}
+.card .said{margin-top:14px;padding:12px 14px;border-radius:14px;background:#2C2C2E;font-size:13.5px;line-height:1.6;color:#D1D1D6}
+.card .said b{display:block;font-size:12px;color:#A1A1A6;font-weight:600;margin-bottom:2px}
+.cmp{margin-top:14px;width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.55}
+.cmp th,.cmp td{padding:10px 8px;text-align:left;vertical-align:top;border-top:1px solid #3A3A3C}
+.cmp thead th{border-top:0;font-size:12.5px;font-weight:600;color:#F5F5F7;padding-top:4px}
+.cmp tbody th{width:28%;font-weight:600;color:#C7C7CC}
+.cmp td{color:#D1D1D6}
+.chk-tag{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:rgba(232,115,90,.14);color:#F0A08C}
+.card .acts{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.card .note{margin-top:10px;font-size:12px;color:#8E8E93}
+@media (max-width:980px){
+  .ask-pin{grid-template-columns:1fr;padding-top:96px}
+  .cmp thead{display:none}.cmp tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:10px 0;border-top:1px solid #3A3A3C}
+  .cmp th,.cmp td{border:0;padding:2px 0}.cmp tbody th{grid-column:1/-1;width:auto;color:#F5F5F7}
+  .cmp td::before{content:attr(data-l);display:block;font-size:11.5px;color:#8E8E93;margin-bottom:2px}
+}
 
-/* S3 배움 / S5 생활: inset frame grows to full-bleed */
+/* S3 counsellor picks it up */
+.team{padding:16vh var(--pad) 14vh}
+.team .big{max-width:9em}
+.pickup{margin-top:7vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(14px,2vw,28px);align-items:start}
+.msg{padding:clamp(18px,2vw,28px);border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 16px 40px -22px rgba(0,0,0,.2)}
+.msg .head{display:flex;align-items:center;gap:12px}
+.msg .head b{display:block;font-size:15px;color:var(--ink)} .msg .head span{font-size:12.5px;color:#6E6E73}
+.msg .bub{margin-top:16px;padding:16px 18px;border-radius:20px;border-top-left-radius:6px;background:var(--surface);font-size:clamp(16px,1.3vw,19px);line-height:1.65;color:var(--ink)}
+.msg .ref{margin-top:12px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:#6E6E73}
+.msg .ref i{width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.voice{padding:clamp(18px,2vw,28px);border-radius:24px;background:var(--ink);color:#F5F5F7}
+.voice .k{font-size:12.5px;color:#A1A1A6}
+.voice p{margin-top:12px;font-size:clamp(16px,1.25vw,18px);line-height:1.7}
+.voice cite{display:block;margin-top:14px;font-style:normal;font-size:14px;font-weight:600}
+.voice cite span{display:block;font-weight:500;color:#A1A1A6;font-size:12.5px}
+.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:8vh}
+.team-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:#E5E5EA}
+.team-grid b{display:block;margin-top:12px;font-size:clamp(17px,1.5vw,21px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.team-grid span{display:block;margin-top:2px;font-size:13px;color:#55555A}
+.team .cta-row{margin-top:6vh;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:900px){.pickup{grid-template-columns:1fr}.team-grid{grid-template-columns:1fr 1fr}.team-grid figure:last-child{grid-column:1/-1;max-width:50%}}
+
+/* S4 a day in Australia */
+.eng{position:relative;height:100vh;height:100svh}
+.marquee{position:absolute;left:0;top:52%;transform:translateY(-50%);white-space:nowrap;font-size:clamp(64px,13vw,220px);font-weight:500;letter-spacing:-.045em;color:#2E2E31}
+.eng .head{position:absolute;left:var(--pad);top:96px;z-index:2;max-width:24em}
+.eng .head h2{font-size:clamp(28px,3vw,46px);font-weight:500;letter-spacing:-.03em;color:#F5F5F7}
+.eng .head p{margin-top:10px}
+.call{position:absolute;z-index:3;width:min(320px,40vw)}
+.anim .call{opacity:0}
+.call b{display:block;font-size:clamp(20px,1.8vw,26px);font-weight:500;color:#F5F5F7;letter-spacing:-.02em}
+.call span{display:block;margin-top:6px;font-size:13px;color:#A1A1A6}
+.call.c1{left:10vw;top:30vh}.call.c2{right:10vw;top:58vh;text-align:right}.call.c3{left:16vw;top:74vh}
+@media (max-width:760px){.call{width:60vw}.call.c1{left:var(--pad);top:30vh}.call.c2{right:var(--pad);top:64vh}.call.c3{left:var(--pad);top:80vh}}
 .grow{position:relative;height:100vh;height:100svh;overflow:hidden}
 .grow .frame{position:absolute;left:50%;top:50%;width:56vw;height:62vh;transform:translate(-50%,-50%);border-radius:28px;overflow:hidden}
-.grow .frame img,.grow .frame video{width:100%;height:100%;object-fit:cover}
-.grow .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 35%,rgba(0,0,0,.5));opacity:0}
+.grow .frame img{width:100%;height:100%;object-fit:cover}
+.grow .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,0) 35%,rgba(0,0,0,.55));opacity:0}
 .grow .over{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(64px,10vh,110px);z-index:2;color:#fff}
-.grow .over .big,.grow .over .mega{color:#fff}
-.corner-note{position:absolute;z-index:2;font-size:13px;line-height:1.55;max-width:16em;color:#55555A}
-.corner-note.tl{left:var(--pad);top:84px} .corner-note.br{left:var(--pad);bottom:auto;top:calc(84px + 5.5em)}
-.grow .corner-note.br{color:#fff}
-.anim .grow .over,.anim .grow .corner-note.br{opacity:0}
+.grow .over h2{font-size:clamp(36px,5.6vw,96px);font-weight:500;line-height:1.08;letter-spacing:-.04em;color:#fff}
+.grow .over p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.88);max-width:30em}
+.anim .grow .over{opacity:0}
 @media (max-width:760px){.grow .frame{width:84vw;height:52vh}}
-
-/* S4 영어 */
-.eng{position:relative;height:100vh;height:100svh}
-.marquee{position:absolute;left:0;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:clamp(64px,13vw,220px);font-weight:500;letter-spacing:-.045em;color:#2E2E31}
-.eng .head{position:absolute;left:var(--pad);top:84px;z-index:2;max-width:22em}
-.eng .head h2{font-size:clamp(24px,2.4vw,34px);font-weight:500;letter-spacing:-.03em;color:#F5F5F7}
-.eng .head p{margin-top:8px}
-.call{position:absolute;z-index:3;width:min(300px,38vw)}
-.anim .call{opacity:0}
-.call b{display:block;font-size:clamp(18px,1.6vw,22px);font-weight:500;color:#F5F5F7;letter-spacing:-.02em}
-.call span{display:block;margin-top:6px;font-size:13px;color:#A1A1A6}
-.call.c1{left:8vw;top:24vh}
-.leads{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
-.leads line{stroke:rgba(245,245,247,.55);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
-.anim .leads line{opacity:0}
-.call.c2{right:8vw;top:56vh;text-align:right}
-.call.c3{left:10vw;top:74vh}
-@media (max-width:760px){.call{width:44vw}.call.c1{left:var(--pad);top:24vh}.call.c2{right:var(--pad);top:68vh}.call.c3{left:var(--pad);top:80vh}.leads{display:none}}
-
-/* S5 places */
-.places{position:relative;z-index:2;padding:12vh 0 18vh;overflow:hidden;border-radius:32px 32px 0 0;margin-top:-32px;background:var(--paper)}
-.outline{white-space:nowrap;font-size:clamp(80px,16vw,260px);font-weight:500;letter-spacing:-.045em;color:transparent;-webkit-text-stroke:1.2px #BDBDC2}
-.trio{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px);width:min(1180px,calc(100% - 2*var(--pad)));margin:-9vw auto 0}
-.trio figure:nth-child(2){margin-top:12vh} .trio figure:nth-child(3){margin-top:4vh}
-.trio img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px}
-.trio figcaption{margin-top:12px;font-size:13px;color:#55555A}
-.trio figcaption b{display:block;font-size:15px;font-weight:500;color:var(--ink)}
-
-/* S6 사람 + 가족 */
-.people{padding:16vh var(--pad) 18vh}
-.people .say{max-width:10em}
-.people .lead-in{margin-top:22px}
-.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(240px,auto) minmax(260px,auto);gap:clamp(10px,1.4vw,18px);margin-top:10vh}
+.after{padding:14vh var(--pad) 16vh}
+.after .say{max-width:10em}
+.after .small{margin-top:18px}
+.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(240px,auto) minmax(260px,auto);gap:clamp(10px,1.4vw,18px);margin-top:8vh}
 .bento>*{border-radius:24px;overflow:hidden;position:relative}
 .bento .pic{grid-row:span 2}
-.bento .pic img,.bento .pic2 img{width:100%;height:100%;object-fit:cover}
+.bento img{width:100%;height:100%;object-fit:cover}
 .bento .chat{background:#fff;padding:22px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
 .bento .chat .top{display:flex;align-items:center;gap:10px;margin-bottom:auto}
 .bento .chat .avs{display:flex}
@@ -144,124 +182,35 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 .bento .chat .avs i:first-child{margin-left:0}
 .bento .chat h3{font-size:16px;font-weight:600;color:var(--ink)} .bento .chat .meta{font-size:12px;color:#6E6E73}
 .bento .chat .bubble{font-size:13.5px}
-.bento .time{grid-column:span 2;background:var(--ink);color:#F5F5F7;padding:clamp(22px,2.4vw,34px);display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
-.bento .time h3{grid-column:1/-1;font-size:clamp(24px,2.6vw,40px);font-weight:500;letter-spacing:-.035em;line-height:1.2;align-self:start}
-.bento .time h3 span{color:#8A8A8E}
-.bento .time .city{font-size:13px;color:#A1A1A6}
-.bento .time .t{font-size:clamp(40px,4.6vw,72px);font-weight:500;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1.05}
-.bento .time .d{font-size:12.5px;color:#A1A1A6}
-.bento .time .diff{grid-column:1/-1;font-size:14px;color:#C7C7CC}
-.bento .pic2{min-height:240px}
 @media (max-width:900px){.bento{grid-template-columns:1fr}.bento .pic{grid-row:auto;height:56vh}}
 
-/* S7 유미 AI */
-.ai{position:relative}
-.ai-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:4vw;padding:0 var(--pad)}
-.ai .stage{position:relative;height:100%}
-.ai .stage h2{position:absolute;left:0;top:84px}
-.ai .stage .small{position:absolute;left:0;bottom:72px}
-.ai .stage .oring{width:min(34vh,26vw);left:calc(22vw - var(--pad));top:68%;transform:translate(-50%,-50%);opacity:.35}
-.convo{position:relative;height:74vh;width:100%;max-width:680px;justify-self:end}
-.thread{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
-.thread .m{max-width:86%;padding:13px 17px;border-radius:22px;font-size:clamp(15px,1.2vw,17px);line-height:1.55}
-.thread .me{align-self:flex-end;background:#F5F5F7;color:var(--ink);border-bottom-right-radius:6px}
-.thread .yu-m{align-self:flex-start;background:#2C2C2E;color:#F5F5F7;border-bottom-left-radius:6px}
-.thread .yu-m.handoff{box-shadow:inset 0 0 0 1.5px rgba(232,115,90,.7)}
-.thread .yu-m.handoff small{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12.5px;color:#E8A08F}
-.faces{display:flex}
-.faces img{width:24px;height:24px;border-radius:50%;object-fit:cover;object-position:50% 20%;margin-left:-7px;box-shadow:0 0 0 2px #2C2C2E}
-.faces img:first-child{margin-left:0}
-.thread .schools{align-self:flex-start;display:flex;gap:8px;flex-wrap:wrap}
-.thread .schools span{padding:10px 14px;border-radius:16px;background:#2C2C2E;font-size:13px;color:#C7C7CC}
-.thread .schools b{display:block;font-weight:600;color:#F5F5F7}
-.plan{position:absolute;inset:auto 0 0 0}
-.anim .plan{opacity:0;pointer-events:none}
-.anim .plan.on{pointer-events:auto}
-.plan .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.plan h3{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;color:#F5F5F7}
-.plan .goal{font-size:14px;color:#A1A1A6;margin-top:4px}
-.plan .tags{display:flex;gap:6px;flex-wrap:wrap}
-.plan .tag{height:26px;padding:0 11px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:500;background:#2C2C2E;color:#C7C7CC}
-.plan .tag.draft{color:#F5F5F7;background:#3A3A3C}
-.plan .itin-path{background:#1C1C1E;box-shadow:none;color:#E5E5EA}
-.plan .itin-path h4{color:#F5F5F7}
-.plan .itin-path .tag{background:none;padding:0;height:auto;color:#8E8E93}
-.plan .itin-path li{color:#D1D1D6}
-.plan .itin-path li .n{background:#1C1C1E;color:#F5F5F7;box-shadow:inset 0 0 0 1.5px #636366}
-.plan .itin-path ol::before{background:#3A3A3C;opacity:1}
-.plan .itin-path li.goal .n{background:#F5F5F7;color:var(--ink)}
-.plan .itin-path li.with-person .who{color:#A1A1A6}
-.plan .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
-.plan .acts .btn-ghost{color:#F5F5F7}
-.dark .btn-primary{background:#F5F5F7;color:var(--ink)} .dark .btn-primary:hover{background:#fff}
-.plan .acts .link-arrow{margin-left:auto;color:#F5F5F7}
-.ai .note{position:absolute;right:var(--pad);bottom:22px;font-size:12px;color:#8E8E93}
-@media (max-width:900px){
-  .ai-pin{grid-template-columns:1fr;height:auto;padding:110px var(--pad) 90px;gap:24px}
-  .ai .stage{height:auto}.ai .stage h2{position:relative;top:0}.ai .stage .oring{display:none}.ai .stage .small{position:relative;bottom:auto;display:block;margin-top:14px}
-  .convo{height:auto}.thread{position:relative}.plan{position:relative;margin-top:28px}
-  .anim .plan{opacity:1;pointer-events:auto}
-  .plan .itin-paths{grid-template-columns:1fr}
-}
-
-/* S8 포털 */
-.portal-intro{padding:18vh var(--pad) 0;text-align:center}
-.phone .screen{text-align:left}
-.portal-intro .big{max-width:11em;margin:0 auto}
-.portal-intro .meta{margin-top:22px;display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
+/* S5 portal */
+.portal-intro{padding:16vh var(--pad) 0;text-align:center}
+.portal-intro .big{max-width:12em;margin:0 auto;font-size:clamp(36px,5.4vw,92px)}
+.portal-intro .small{margin:18px auto 0}
+.portal-intro .meta{margin-top:20px;display:flex;justify-content:center;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}
 .portal-pin{position:relative;height:100vh;height:100svh;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,56px);padding:0 var(--pad)}
+.phone .screen{text-align:left}
 .phones{position:relative;display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,48px)}
 .phones .phone{--w:min(260px,64vw)}
-.phones .side{--w:min(240px,50vw);opacity:.4;transform:scale(.9)}
+.phones .side{--w:min(230px,50vw);opacity:.4;transform:scale(.9)}
 .feed{position:absolute;inset:0;will-change:transform}
 .feed .app{position:relative;inset:auto;height:var(--h,600px)}
 .pnote{font-size:15px;line-height:1.65;color:#55555A;max-width:17em}
 .pnote b{display:block;font-size:clamp(20px,1.9vw,26px);font-weight:500;letter-spacing:-.025em;color:var(--ink);margin-bottom:8px}
 .pnote.r{justify-self:end;width:min(17em,100%)}
-.pcap{position:relative;min-height:5em}
+.pcap{position:relative;min-height:4em}
 .pcap>div{position:absolute;inset:0;opacity:0;transition:opacity .35s var(--ease)}
 .pcap>div.on{opacity:1}
-.pcap small{display:block;font-size:13px;color:#6E6E73;margin-bottom:6px}
 @media (min-width:981px){.portal-pin{margin-top:-6vh}}
-@media (max-width:980px){.portal-intro .badge-soon{display:none}.phones{margin-top:9vh}.portal-pin{grid-template-columns:1fr;height:auto;padding:4vh var(--pad) 12vh;justify-items:center;text-align:center}.phones .side{display:none}.pnote{text-align:center}.pnote.r{justify-self:center;width:100%}}
+@media (max-width:980px){.phones{margin-top:6vh}.portal-pin{grid-template-columns:1fr;height:auto;padding:4vh var(--pad) 12vh;justify-items:center;text-align:center}.phones .side{display:none}.pnote{text-align:center}.pnote.r{justify-self:center;width:100%}}
 
-/* S9 since, S10 quotes, S11 pillars */
-.since{padding:20vh var(--pad) 16vh;text-align:center}
-.since .big{max-width:9em;margin:0 auto}
-.since .small{margin:26px auto 0;max-width:30em}
-.facts{display:flex;justify-content:center;flex-wrap:wrap;margin-top:56px;border-top:1px solid #DADADF}
-.facts span{padding:18px clamp(14px,2.4vw,36px);font-size:15px;font-weight:500;color:var(--ink);border-left:1px solid #DADADF}
-.facts span:first-child{border-left:0}
-.team{padding:6vh var(--pad) 16vh}
-.team .big{max-width:10em}
-.team .small{margin-top:22px;max-width:34em}
-.team-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:8vh}
-.team-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:#E5E5EA}
-.team-grid b{display:block;margin-top:14px;font-size:clamp(18px,1.6vw,22px);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
-.team-grid span{font-size:13px;color:#55555A}
-.team .btn{margin-top:6vh}
-@media (max-width:760px){.team-grid{grid-template-columns:1fr 1fr}.team-grid figure:last-child{grid-column:1/-1;max-width:50%}}
-.quotes{position:relative;height:100vh;height:100svh}
-.q{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 var(--pad)}
-.anim .q{opacity:0}
-.q blockquote{max-width:24em;font-size:clamp(24px,3vw,46px);font-weight:500;line-height:1.32;letter-spacing:-.03em;color:var(--ink)}
-.q figcaption{margin-top:28px;font-size:14px;color:#55555A}
-.q figcaption b{color:var(--ink);font-weight:600;margin-right:8px}
-.quotes .src{position:absolute;bottom:64px;left:50%;transform:translateX(-50%);font-size:12px;color:#6E6E73}
-.spot{position:relative;height:100vh;height:100svh;overflow:hidden}
-.spot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pillars{position:relative;z-index:2;padding:10vh var(--pad) 22vh;border-radius:32px 32px 0 0;margin-top:-32px}
-.pillars .line{overflow:hidden}
-.pillars .line span{display:block;font-size:clamp(64px,13vw,220px);font-weight:500;line-height:1.04;letter-spacing:-.045em;color:var(--ink)}
-
-/* S12 close */
+/* S6 close */
 .close{padding:18vh var(--pad) 0;text-align:center;margin-bottom:var(--inset)}
-.close .mega{max-width:8em;margin:0 auto}
-.close .ask{margin:14px auto 0}
-.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips button{height:34px;padding:0 14px;border-radius:999px;background:#1C1C1E;color:#D1D1D6;font-size:13px;font-weight:500;transition:background .2s}
-.chips button:hover{background:#2C2C2E;color:#fff}
-.close .btn{margin-top:16px}
+.close .big{max-width:9em;margin:16px auto 0}
+.close .small{margin:18px auto 0;max-width:30em}
+.close .two{margin-top:30px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.close .two .btn{min-height:54px;padding:0 26px;font-size:16px}
 .links{margin:16vh auto 0;width:min(1180px,100%);display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(24px,5vw,80px);text-align:left}
 .links a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;border-top:1px solid rgba(245,245,247,.14);font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.025em;color:#F5F5F7;transition:color .2s,padding .25s var(--ease)}
 .links a span{font-size:12.5px;font-weight:500;letter-spacing:0;color:#A1A1A6}
@@ -270,7 +219,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 .foot img{height:18px;width:auto}
 @media (max-width:700px){.links{grid-template-columns:1fr}}
 </style>
-<noscript><style>.grow .frame{width:100%;height:100%;border-radius:0}.grow .shade{opacity:1}.corner-note.tl{display:none}.lit .w{color:inherit}.quotes{height:auto;padding:10vh 0}.q{position:relative;padding:8vh var(--pad)}</style></noscript>
+<noscript><style>.grow .frame{width:100%;height:100%;border-radius:0}.grow .shade{opacity:1}.lit .w{color:inherit}</style></noscript>
 </head>
 <body>
 <a class="sr-only" href="#main">본문으로 건너뛰기</a>
@@ -284,74 +233,110 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   <div class="l"><span>since 1998</span><span>brisbane</span><span>유미 AI</span></div>
   <div class="r"><span class="stage-name">시작</span><span class="track"><span class="fill"></span></span><span class="pct">0%</span></div>
 </div>
-<a class="sidetab" href="#close"><i></i>무료 상담</a>
+<a class="sidetab" href="consult.html"><i></i>상담 신청</a>
 
-<div class="yu" id="yu" aria-hidden="true"><div class="yu-tilt"><eduyoung-agent id="yuA" state="greeting"><img src="assets/yumi/eduyoung-agent-greeting.svg" alt=""></eduyoung-agent></div></div>
+<div class="yu" id="yu" aria-hidden="true"><eduyoung-agent id="yuA" state="greeting"><img src="assets/yumi/eduyoung-agent-greeting.svg" alt=""></eduyoung-agent></div>
 
 <div id="smooth-wrapper"><div id="smooth-content">
 <main id="main">
 
-<section class="sc light hero" id="top" data-stage="시작">
-  <div class="hero-team" aria-label="에듀영 상담팀">
-    <figure><img src="assets/img/team/simon.jpg" alt="Simon 상담사"><figcaption>Simon</figcaption></figure>
-    <figure><img src="assets/img/team/jane.jpg" alt="Jane 상담사"><figcaption>Jane</figcaption></figure>
-    <figure><img src="assets/img/team/harry.jpg" alt="Harry 상담사"><figcaption>Harry</figcaption></figure>
-    <figure><img src="assets/img/team/jimmy.jpg" alt="Jimmy 상담사"><figcaption>Jimmy</figcaption></figure>
-    <figure><img src="assets/img/team/tevin.jpg" alt="Tevin 상담사"><figcaption>Tevin</figcaption></figure>
-    <p class="hero-team-cap">에듀영 상담팀이 직접 상담해요.</p>
-  </div>
-  <div class="hero-copy">
-    <h1 class="mega">호주 유학,<br>처음부터<br>함께해요.</h1>
-    <p class="small">1998년 브리즈번에서 시작한 유학원이에요. 학교 선택부터 입학 신청, 도착 후 생활까지 상담사가 함께해요.</p>
-    <div class="hero-cta"><a class="btn btn-primary" href="#close">무료 상담 신청</a></div>
-    <form class="ask" id="askHero" autocomplete="off">
-      <label class="sr-only" for="qHero">유미 AI에게 물어보기</label>
-      <input id="qHero" name="q" placeholder="간단한 건 유미 AI에게 먼저 물어보세요">
-      <button type="submit" aria-label="유미 AI에게 보내기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
+<!-- S1 · 첫 화면 -->
+<section class="light hero" id="top" data-stage="시작">
+  <div class="copy">
+    <h1>호주 유학, 내 상황에선 어떤 선택이 가능할까요?</h1>
+    <p class="lede">관심 있는 전공이나 도시, 지금 가장 궁금한 점부터 들려주세요. 알아볼 만한 과정과 예상 비용, 준비 일정을 담은 유학 여정표를 받아볼 수 있습니다.</p>
+    <form class="asker" id="askHero" autocomplete="off">
+      <label class="ask-label" id="askLabel" for="qHero">에듀영 AI 상담 · 유미</label>
+      <div class="ask">
+        <textarea id="qHero" name="q" rows="2" placeholder="예: 내년 7월에 브리즈번에서 간호학을 시작하고 싶어요. 영어 준비부터 해야 할까요?"></textarea>
+        <button class="btn btn-teal" type="submit">질문 보내기</button>
+      </div>
+      <div class="ask-links"><a class="link-arrow" href="itinerary.html">여정표 예시 보기</a></div>
     </form>
+  </div>
+  <div class="hscene">
+    <div class="photo" data-tone="light">
+      <img id="heroImg" src="assets/img/005-2-Australia.jpg" alt="골드코스트 해변과 바다 옆 도시">
+      <span class="place">Gold Coast, Queensland</span>
+    </div>
+    <aside class="preview" aria-label="여정표 미리보기">
+      <div class="top"><h3>지민 님의 여정표</h3><span class="tag">예시</span></div>
+      <dl><dt>관심 과정</dt><dd>간호학</dd><dt>목표 시기</dt><dd>2027년 7월</dd></dl>
+      <div class="opts"><span>어학 과정 후 간호학 지원</span><span>간호학 과정에 바로 지원</span></div>
+      <a class="link-arrow" href="itinerary.html">여정표 예시 보기</a>
+    </aside>
+    <div class="teamrow">
+      <div class="faces-lg" id="heroFaces"></div>
+      <p>1998년 브리즈번에서 시작한 에듀영<span>Simon · Jane · Harry · Jimmy · Tevin</span></p>
+      <a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a>
+    </div>
   </div>
   <div class="curtain" aria-hidden="true"></div>
 </section>
 
-<section class="sc dark stmt" id="s-stmt" data-stage="시작">
-  <div class="oring" aria-hidden="true"></div>
-  <p class="say lit" id="litStmt">학교 선택부터 도착 후 생활까지, 한 팀이 끝까지 맡아요.</p>
-</section>
-
-<section class="sc light grow" id="s-learn" data-stage="입학">
-  <p class="corner-note tl">대학 · 전문대(TAFE) · 어학원 · 초중고</p>
-  <div class="frame"><img src="assets/img/003-Uni.jpg" alt="햇살이 드는 호주 대학 캠퍼스 계단과 복도" data-tone="dark"><div class="shade"></div></div>
-  <div class="over"><h2 class="big">목표에 맞는 학교를<br>함께 골라요.</h2></div>
-  <p class="corner-note br">학교 비교와 입학 신청은<br>무료예요.</p>
-</section>
-
-<section class="sc dark eng" id="s-eng" data-stage="첫 학기">
-  <div class="head"><h2>수업 밖에서도, 매일 영어로.</h2><p class="small">카페 주문, 장보기, 조별 과제. 생활 전부가 영어예요.</p></div>
-  <div class="marquee" aria-hidden="true">flat white, please. &nbsp; can I join your group? &nbsp; see you tomorrow! &nbsp; how was your weekend?</div>
-  <div class="call c1"><b>Flat white, please.</b><span>아침, 학교 앞 카페</span></div>
-  <div class="call c2"><b>Can I join your group?</b><span>첫 조별 과제</span></div>
-  <svg class="leads" id="leads" aria-hidden="true"><line id="l1" pathLength="1"/><line id="l2" pathLength="1"/><line id="l3" pathLength="1"/></svg>
-  <div class="call c3"><b>See you tomorrow!</b><span>수업 끝나고</span></div>
-</section>
-
-<section class="sc light grow" id="s-life" data-stage="1년 차">
-  <p class="corner-note tl">브리즈번 · 골드코스트 · 시드니<br>바다가 가까운 도시에서 공부해요.</p>
-  <div class="frame"><video data-tone="dark" src="assets/video/kayak.mp4" poster="assets/video/kayak.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="shade"></div></div>
-  <div class="over"><h2 class="mega">공부하면서,<br>호주에서 살아요.</h2></div>
-  <p class="corner-note br">12월이 한여름이에요.</p>
-</section>
-<section class="light places" aria-label="호주의 주말">
-  <div class="outline" id="outline" aria-hidden="true">brisbane · gold coast · sydney · brisbane · gold coast</div>
-  <div class="trio">
-    <figure><img src="assets/img/005-2-Australia.jpg" alt="골드코스트 해변과 고층 빌딩" loading="lazy"><figcaption><b>바다 옆 도시</b>Gold Coast, Queensland</figcaption></figure>
-    <figure><img src="assets/img/002-1-Activity.jpg" alt="산호초 사이에서 스노클링하는 사람" loading="lazy"><figcaption><b>스노클링</b>Great Barrier Reef, Queensland</figcaption></figure>
-    <figure><img src="assets/img/002-3-Activity.jpg" alt="사막 위의 울루루" loading="lazy"><figcaption><b>사막</b>Uluru, Northern Territory</figcaption></figure>
+<!-- S2 · 한 학생의 질문 → 그 학생의 여정표 -->
+<section class="dark ask-scene" id="s-ask" data-stage="질문">
+  <div class="ask-pin">
+    <div>
+      <h2>내년 7월, 브리즈번에서 간호학을 시작할 수 있을까요?</h2>
+      <p class="small">대화가 끝나면 내 여정표를 받아볼 수 있어요. 상담을 신청할 때 담당자와 공유할 내용을 선택하세요.</p>
+      <div class="dialog" id="dialog" aria-label="유미 AI와의 대화 예시">
+        <div class="m me" data-st="listening"><span class="who">지민</span><span id="firstQ">내년 7월에 브리즈번에서 간호학을 시작하고 싶어요. 영어 준비부터 해야 할까요?</span></div>
+        <div class="m yu-m" data-st="speaking"><span class="who">유미 AI</span>지금 영어 성적으로 지원할 수 있는 과정이 있는지부터 살펴볼 수 있어요. 영어 준비가 더 필요하다면 7월에 어학 과정을 시작하는 방법도 함께 비교해 볼게요. 최근에 본 영어 시험이 있나요?</div>
+        <div class="m me" data-st="thinking"><span class="who">지민</span>아직 시험은 안 봤어요. 한국에서 대학은 졸업했고요.</div>
+        <div class="m yu-m" data-st="success"><span class="who">유미 AI</span>그럼 두 경로를 여정표에 담아볼게요. 하나는 영어를 준비한 뒤 간호학에 지원하는 경로이고, 다른 하나는 영어 요건을 갖춰 간호학에 바로 지원하는 경로예요. 학교별 영어 요건과 7월 입학 가능 여부는 확인할 항목으로 표시해 둘게요.</div>
+      </div>
+    </div>
+    <div class="card" id="planCard">
+      <div class="t" id="planTitle"></div>
+      <div class="g" id="planGoal"></div>
+      <div class="said"><b>말씀해 주신 내용을 이렇게 정리했습니다</b><span id="planSaid"></span></div>
+      <table class="cmp" id="planCmp"></table>
+      <div class="acts">
+        <a class="btn btn-primary" href="itinerary.html">여정표 전체 보기</a>
+        <a class="btn btn-ghost" href="consult.html?with=itinerary">이 두 경로를 상담사와 비교하기</a>
+      </div>
+      <p class="note">예시 여정표예요. 학비, 입학 요건, 개강일은 학교 확인 후 출처와 기준일을 함께 표시해요.</p>
+    </div>
   </div>
 </section>
 
-<section class="sc light people" id="s-people" data-stage="1년 차">
-  <p class="say lit" id="litPeople">반 친구들은 여러 나라에서 와요.</p>
-  <p class="small lead-in">영어로 수업 듣고, 영어로 친구를 사귀어요.</p>
+<!-- S3 · 여정표를 읽은 상담사의 첫마디 -->
+<section class="light team" id="s-team" data-stage="상담팀">
+  <h2 class="big lit" id="litTeam">브리즈번에서 만나는 에듀영 상담팀</h2>
+  <div class="pickup">
+    <div class="msg">
+      <div class="head"><span class="mini-faces" id="msgFaces"></span><div><b>에듀영 상담사</b><span>지민 님의 여정표를 읽고 보낸 첫 메시지</span></div></div>
+      <div class="bub">지민 님, 브리즈번에서 간호학을 생각하고 계시네요. 여정표에 7월을 목표로 적어주셨는데, 그때 시작하고 싶은 게 간호학 수업인가요? 아니면 7월에 호주에 도착해서 영어부터 준비하는 일정도 괜찮으세요? 그 차이에 따라 살펴볼 학교가 달라져요.</div>
+      <div class="ref"><i></i>공유한 내용: 말씀해 주신 내용 · 두 경로 비교 · 확인할 항목</div>
+    </div>
+    <figure class="voice">
+      <div class="k">간호학으로 유학한 선배 후기</div>
+      <p>학교 관련 일 뿐만 아니라 외국 생활 관련된 여러 일들을 해결하는데 항상 아낌없이 조언을 해주시고 실질적인 도움도 많이 주셔서 빠르게 호주 생활에 적응하였던 것 같습니다.</p>
+      <cite>조가람<span>QUT · BA. Nursing</span></cite>
+    </figure>
+  </div>
+  <div class="team-grid" id="teamGrid"></div>
+  <div class="cta-row"><a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a><a class="btn btn-ghost" href="consult.html?with=itinerary">여정표를 보내고 상담 신청</a></div>
+</section>
+
+<!-- S4 · 호주에서의 하루 -->
+<section class="dark eng" id="s-eng" data-stage="호주에서의 하루">
+  <div class="head"><h2>아침, 학교 앞 카페</h2><p class="small">주문도, 인사도 영어로 시작하는 하루예요.</p></div>
+  <div class="marquee" aria-hidden="true">flat white, please. &nbsp; can I join your group? &nbsp; see you tomorrow! &nbsp; how was your weekend?</div>
+  <div class="call c1"><b>Flat white, please.</b><span>아침, 학교 앞 카페</span></div>
+  <div class="call c2"><b>Can I join your group?</b><span>첫 조별 과제</span></div>
+  <div class="call c3"><b>See you tomorrow!</b><span>수업 끝나고</span></div>
+</section>
+
+<section class="light grow" id="s-learn" data-stage="호주에서의 하루">
+  <div class="frame"><img src="assets/img/003-Uni.jpg" alt="햇살이 드는 호주 대학 캠퍼스 계단과 복도" data-tone="dark"><div class="shade"></div></div>
+  <div class="over"><h2>오전 수업, 캠퍼스에서</h2><p>대학, 전문대(TAFE), 어학원, 초중고 과정 중 목표에 맞는 학교를 상담사와 비교해요.</p></div>
+</section>
+
+<section class="light after" id="s-after" data-stage="호주에서의 하루">
+  <p class="say lit" id="litAfter">수업이 끝난 뒤의 시간</p>
+  <p class="small">바다로, 시내로, 같은 반 친구 집으로. 영어로 수업 듣고 영어로 친구를 사귀어요.</p>
   <div class="bento">
     <div class="pic" data-tone="light"><img src="assets/img/picnic.jpg" alt="호숫가 잔디밭에서 피크닉하는 친구들" loading="lazy"></div>
     <div class="chat">
@@ -364,50 +349,15 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   </div>
 </section>
 
-<section class="sc dark ai" id="s-yumi" data-stage="상담">
-  <div class="ai-pin">
-    <div class="stage">
-      <h2 class="big">간단한 건<br>유미 AI에게 먼저.</h2>
-      <div class="oring" aria-hidden="true"></div>
-      <p class="small">학교, 과정, 준비 순서를 바로 알려줘요. 대화가 끝나면 여정표 초안을 만들어 담당 상담사에게 전달해요. 결정은 상담사와 함께해요.</p>
-    </div>
-    <div class="convo">
-      <div class="thread" id="thread" aria-label="유미 AI와의 대화 예시">
-        <div class="m me" data-st="listening">간호 쪽으로 공부해보고 싶어요.</div>
-        <div class="m yu-m" data-st="speaking">좋아요. 지금 어디서 지내고 있어요?</div>
-        <div class="m me" data-st="thinking">서울이요. 대학 졸업했고 영어는 자신 없어요.</div>
-        <div class="m yu-m" data-st="speaking">그럼 영어부터 시작하는 길과, 바로 과정으로 가는 길을 같이 볼게요.</div>
-        <div class="m me" data-st="loading">브리즈번이 좋을 것 같아요.</div>
-        <div class="schools" data-st="loading"><span><b>어학원 A</b>브리즈번 시내</span><span><b>어학원 B</b>사우스뱅크</span><span><b>간호 과정 C</b>브리즈번</span></div>
-        <div class="m me" data-st="listening">비자는 어떻게 돼요?</div>
-        <div class="m yu-m handoff" data-st="speaking">비자는 개인 상황마다 달라서 상담사가 직접 확인해 드려요.<small class="to-human"><span class="faces"><img src="assets/img/team/jane.jpg" alt=""><img src="assets/img/team/simon.jpg" alt=""><img src="assets/img/team/harry.jpg" alt=""></span>담당 상담사에게 연결해요</small></div>
-        <div class="m me" data-st="thinking">내년 7월쯤 가고 싶어요.</div>
-        <div class="m yu-m" data-st="success">여정표 만들어 볼게요.</div>
-      </div>
-      <div class="plan" id="plan">
-        <div class="head">
-          <div><h3>나의 유학 여정표</h3><div class="goal" id="planGoal"></div></div>
-          <div class="tags"><span class="tag">예시</span><span class="tag draft">초안 · 상담사 검토 후 확정</span></div>
-        </div>
-        <div class="itin-paths" id="planPaths"></div>
-        <div class="acts">
-          <button class="btn btn-primary" type="button">상담사에게 보내기</button>
-          <button class="btn btn-ghost" type="button">포털에 저장</button>
-          <a class="link-arrow" href="itinerary.html">여정표 전체 보기</a>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="note">예시 화면이에요. 학교 이름은 샘플이에요.</p>
-</section>
-
-<section class="light" id="s-portal" data-stage="준비">
+<!-- S5 · 등록 후 학생 포털 -->
+<section class="light" id="s-portal" data-stage="학생 포털">
   <div class="portal-intro">
-    <h2 class="big lit" id="litPortal">진행 상황은 포털에서.</h2>
-    <div class="meta"><span class="badge badge-soon">출시 예정</span><a class="textlink" style="margin:0" href="#close">출시 알림 받기</a><a class="link-arrow" href="portal.html">화면 미리보기</a></div>
+    <h2 class="big lit" id="litPortal">등록 후에는, 학생 포털에서</h2>
+    <p class="small">내 여정표, 필요한 서류, 다음 상담 일정을 확인하는 곳이에요.</p>
+    <div class="meta"><span class="badge badge-soon">출시 예정</span><a class="textlink" href="notify.html">출시 알림 받기</a><a class="link-arrow" href="portal.html">화면 미리보기</a></div>
   </div>
   <div class="portal-pin" id="portalPin">
-    <div class="pnote"><b>여정표, 서류, 상담 기록을 한곳에서.</b>지금 어느 단계인지, 다음에 뭘 해야 하는지 바로 보여요.</div>
+    <div class="pnote"><b>여정표가 그대로 이어져요.</b>상담 때 정한 경로, 제출할 서류, 다음 상담 일정을 한곳에서 봐요.</div>
     <div class="phones">
       <div class="phone side"><div class="screen" id="sideL"></div></div>
       <div class="phone" id="mainPhone"><div class="screen"><div class="island"></div><div class="feed" id="feed"></div></div></div>
@@ -417,53 +367,12 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   </div>
 </section>
 
-<section class="sc light since" id="s-since" data-stage="처음부터">
-  <h2 class="big lit" id="litSince">1998년부터, 브리즈번에서.</h2>
-  <p class="small">학교 선택과 입학 신청은 무료예요. 도착한 뒤에도 현지에서 도와드려요.</p>
-  <div class="facts"><span>무료 상담 · 무료 입학 수속</span><span>호주 교육기관 공식 에이전트</span><span>호주 현지에서 이어지는 관리</span></div>
-</section>
-
-<section class="sc light team" id="s-team" data-stage="상담팀">
-  <h2 class="big lit" id="litTeam">상담은 사람이 직접 해요.</h2>
-  <p class="small">오래 함께해 온 에듀영 상담사들이 학교 선택부터 도착 후 생활까지 맡아요. 빠른 답은 유미 AI가, 중요한 결정은 상담사와 함께해요.</p>
-  <div class="team-grid">
-    <figure><img src="assets/img/team/simon.jpg" alt="Simon 상담사" loading="lazy"><figcaption><b>Simon</b><span>에듀영 상담사</span></figcaption></figure>
-    <figure><img src="assets/img/team/jane.jpg" alt="Jane 상담사" loading="lazy"><figcaption><b>Jane</b><span>에듀영 상담사</span></figcaption></figure>
-    <figure><img src="assets/img/team/harry.jpg" alt="Harry 상담사" loading="lazy"><figcaption><b>Harry</b><span>에듀영 상담사</span></figcaption></figure>
-    <figure><img src="assets/img/team/jimmy.jpg" alt="Jimmy 상담사" loading="lazy"><figcaption><b>Jimmy</b><span>에듀영 상담사</span></figcaption></figure>
-    <figure><img src="assets/img/team/tevin.jpg" alt="Tevin 상담사" loading="lazy"><figcaption><b>Tevin</b><span>에듀영 상담사</span></figcaption></figure>
-  </div>
-  <a class="btn btn-primary" href="#close">상담사와 무료 상담</a>
-</section>
-
-<section class="sc light quotes" id="s-quotes" data-stage="선배들">
-  <figure class="q"><div><blockquote>학교 관련 일 뿐만 아니라 외국 생활 관련된 여러 일들을 해결하는데 항상 아낌없이 조언을 해주시고 실질적인 도움도 많이 주셔서 빠르게 호주 생활에 적응하였던 것 같습니다.</blockquote><figcaption><b>조가람</b>QUT · BA. Nursing</figcaption></div></figure>
-  <figure class="q"><div><blockquote>여러 상황 때문에 과를 여러 번 바꿨지만 상담을 통해 진로를 잡고 지금은 QUT IT Diploma 코스를 무사히 마치고 faculty에 올라가게 됩니다.</blockquote><figcaption><b>경희숙</b>QUT · BA. IT</figcaption></div></figure>
-  <figure class="q"><div><blockquote>모두 친절하게 해주시고, 일단 연락을 드리면 답장이 빨리 온다는 게 너무 좋아요!</blockquote><figcaption><b>조나라</b>Griffith · BA. Design</figcaption></div></figure>
-  <p class="src">에듀영 학생 후기 중에서</p>
-</section>
-
-<section class="spot" id="s-spot" data-tone="light" data-stage="이제">
-  <video src="assets/video/opera.mp4" poster="assets/video/opera.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
-</section>
-<section class="light pillars" id="s-pillars" data-stage="이제">
-  <h2 class="sr-only">배우고, 만나고, 살아보고.</h2>
-  <div class="line" aria-hidden="true"><span>배우고,</span></div>
-  <div class="line" aria-hidden="true"><span>만나고,</span></div>
-  <div class="line" aria-hidden="true"><span>살아보고.</span></div>
-</section>
-
-<section class="sc dark close" id="close" data-stage="이제 시작">
-  <eduyoung-agent state="greeting" size="170" on-dark style="width:170px;height:170px"><img src="assets/yumi/eduyoung-agent-greeting-on-dark.svg" alt=""></eduyoung-agent>
-  <h2 class="mega" style="margin-top:20px">무료 상담부터<br>시작해요.</h2>
-  <p class="small" style="margin:20px auto 0;max-width:30em">담당 상담사가 지금 상황을 듣고 맞는 길을 같이 찾아요.</p>
-  <div><a class="btn btn-primary" href="#">무료 상담 신청</a></div>
-  <form class="ask" id="askClose" autocomplete="off">
-    <label class="sr-only" for="qClose">유미 AI에게 물어보기</label>
-    <input id="qClose" name="q" placeholder="간단한 건 유미 AI에게 먼저 물어보세요">
-    <button type="submit" aria-label="유미 AI에게 보내기"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h11M11 5l5 5-5 5"/></svg></button>
-  </form>
-  <div class="chips" id="chips"><button type="button">학비는 얼마나 들어요?</button><button type="button">영어 점수가 필요해요?</button><button type="button">한국과 시차는요?</button><button type="button">상담은 어떻게 받아요?</button></div>
+<!-- S6 · 마지막 화면 -->
+<section class="dark close" id="close" data-stage="시작하기">
+  <eduyoung-agent state="greeting" size="110" on-dark style="width:110px;height:110px"><img src="assets/yumi/eduyoung-agent-greeting-on-dark.svg" alt=""></eduyoung-agent>
+  <h2 class="big">원하는 방식으로 시작하세요.</h2>
+  <p class="small">먼저 여정표를 받아보고 싶다면 유미 AI에게, 처음부터 사람과 이야기하고 싶다면 상담사에게.</p>
+  <div class="two"><button class="btn btn-teal" type="button" id="toAsk">내 유학 여정표 만들기</button><a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a></div>
   <nav class="links" aria-label="더 알아보기">
     <a href="#">유학 후 이민<span>Study & Migration</span></a>
     <a href="#">대학/전문대<span>University · College</span></a>
@@ -489,40 +398,32 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  const it = EY.itinerary, team = EY.team;
 
   $$(".lit").forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" "); });
 
   /* content */
-  $("#planGoal").textContent = EY.itinerary.goal;
-  $("#planPaths").innerHTML = EY.itinerary.paths.map(p => EY.pathHTML(p)).join("");
+  $("#heroFaces").innerHTML = team.map(p => `<img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사">`).join("");
+  $("#msgFaces").innerHTML = team.slice(0, 3).map(p => `<img src="assets/img/team/${p.k}.jpg" alt="">`).join("");
+  $("#teamGrid").innerHTML = team.map(p => `<figure><img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사" loading="lazy"><figcaption><b>${p.n}</b>${p.area ? `<span>${esc(p.area)}</span>` : ""}</figcaption></figure>`).join("");
+  $("#planTitle").textContent = it.title;
+  $("#planGoal").textContent = it.goal;
+  $("#planSaid").textContent = it.summary;
+  $("#planCmp").innerHTML = `<thead><tr><th>지민 님이 궁금한 점</th><th>${it.options[0]}</th><th>${it.options[1]}</th></tr></thead><tbody>` +
+    it.compare.map(r => `<tr><th>${r.q}</th><td data-l="${it.options[0]}">${r.a}${r.check[0] ? `<br><span class="chk-tag">${r.check[0]}</span>` : ""}</td><td data-l="${it.options[1]}">${r.b}${r.check[1] ? `<br><span class="chk-tag">${r.check[1]}</span>` : ""}</td></tr>`).join("") + "</tbody>";
   const feed = $("#feed");
   feed.innerHTML = EY.screens.map(s => `<div class="app" data-screen="${s.id}">${s.html}</div>`).join("");
   EY.mountPhone($("#sideL"), { start: 1 }); EY.mountPhone($("#sideR"), { start: 3 });
   $("#pcap").innerHTML = EY.screens.map((s, i) => `<div class="${i ? "" : "on"}"><b>${s.caption}</b></div>`).join("");
 
-  /* live clocks */
-  function clocks() {
-    const now = new Date(), f = (tz, o) => new Intl.DateTimeFormat("ko-KR", { timeZone: tz, ...o }).format(now);
-    $("#tSeoul").textContent = f("Asia/Seoul", { hour: "2-digit", minute: "2-digit", hour12: false });
-    $("#tBne").textContent = f("Australia/Brisbane", { hour: "2-digit", minute: "2-digit", hour12: false });
-    $("#dSeoul").textContent = f("Asia/Seoul", { month: "long", day: "numeric", weekday: "short" });
-    $("#dBne").textContent = f("Australia/Brisbane", { month: "long", day: "numeric", weekday: "short" });
-    const off = tz => { const v = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "shortOffset" }).formatToParts(now).find(p => p.type === "timeZoneName").value.match(/GMT([+-]\d+)(?::(\d+))?/); return v ? +v[1] + (v[2] ? +v[2] / 60 : 0) : 0; };
-    $("#diff").textContent = `지금 이 순간의 실제 시각이에요. 브리즈번이 서울보다 ${off("Australia/Brisbane") - off("Asia/Seoul")}시간 빨라요.`;
-  }
-  if ($("#tSeoul")) { clocks(); setInterval(clocks, 20000); }
-
-  /* ask forms carry the question into the 유미 AI scene */
-  ["#askHero", "#askClose"].forEach(id => $(id).addEventListener("submit", e => {
-    e.preventDefault();
-    const v = e.target.q.value.trim();
-    if (v) $("#thread .me").textContent = v;
-    if (window.__smoother) window.__smoother.scrollTo("#s-yumi", true, "top top"); else $("#s-yumi").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-  }));
-
-  $$("#chips button").forEach(b => b.addEventListener("click", () => { const q = $("#qClose"); q.value = b.textContent; q.focus(); }));
+  /* asking: the visitor's own question becomes the first message of the story */
+  const goTo = (sel) => { if (window.__smoother) window.__smoother.scrollTo(sel, true, "top top"); else $(sel).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+  $("#askHero").addEventListener("submit", e => { e.preventDefault(); const v = $("#qHero").value.trim(); if (v) $("#firstQ").textContent = v; goTo("#s-ask"); });
+  $("#qHero").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#askHero").requestSubmit(); } });
+  $("#toAsk").addEventListener("click", () => { goTo("#top"); setTimeout(() => $("#qHero").focus({ preventScroll: true }), 900); });
 
   /* chrome */
   const fill = $(".bar .fill"), pct = $(".bar .pct"), stageName = $(".bar .stage-name");
@@ -533,83 +434,50 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   const setState = st => { if (st && yuA.state !== st) yuA.state = st; };
 
   if (!hasGsap || reduce) {
-    $$(".q").forEach(q => q.style.position = "relative"); $(".quotes").style.height = "auto";
     $$(".lit .w").forEach(w => w.style.color = "inherit");
     $$(".grow .frame").forEach(f => { f.style.width = "100%"; f.style.height = "100%"; f.style.borderRadius = "0"; });
-    if (reduce) $$("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
     return;
   }
 
   document.documentElement.classList.add("anim");
   yu.classList.add("live");
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
-  /* smooth scrolling: wheel steps become one continuous glide */
   const smoother = ScrollSmoother.create({ wrapper: "#smooth-wrapper", content: "#smooth-content", smooth: 1.15, smoothTouch: .1, effects: false });
   window.__smooth = true; window.__smoother = smoother;
   ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => setProgress(self.progress) });
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute("href").length < 2) return; const t = document.querySelector(a.getAttribute("href")); if (!t) return; e.preventDefault(); smoother.scrollTo(t, true, "top top"); });
-  const mobile = () => innerWidth < 760;
+  const M = () => innerWidth < 760, D = () => innerWidth >= 981;
   const VW = v => innerWidth * v / 100, VH = v => innerHeight * v / 100;
 
-  /* 유미 AI's place per scene. Pinned scenes use viewport units; scrolling scenes anchor to their own content,
-     so 유미 AI rides with the page instead of floating over it. Sizes are in vh. */
-  const M = mobile, D = () => innerWidth >= 901;
-  const vp = (x, y, s, st) => ({ x, y, s, st });
-  const at = (sel, fx, fy, ox, oy, s, st) => ({ sel, fx, fy, ox, oy, s, st });
+  /* 유미 AI shows up only where questions are asked and answers arrive:
+     beside the hero's question box, then delivering the itinerary card. */
+  const at = (sel, fx, fy, ox, oy, s, st, hide) => ({ sel, fx, fy, ox, oy, s, st, hide });
   const PLACES = {
-    "top":       () => M() ? at("#askHero", 1, 0, -.3, -.55, 7, "greeting") : at("#askHero", 1, .5, .62, 0, 10, "greeting"),
-    "s-stmt":    () => vp(50, M() ? 21 : 19, M() ? 10 : 13, "idle"),
-    "s-learn":   () => M() ? vp(76, 52, 15, "thinking") : vp(78, 56, 26, "thinking"),
-    "s-eng":     () => M() ? vp(50, 50, 26, "listening") : vp(50, 52, 38, "listening"),
-    "s-life":    () => M() ? vp(76, 52, 15, "idle") : vp(78, 54, 26, "idle"),
-    "s-people":  () => M() ? at("#s-people .chat", .82, 0, 0, -.45, 11, "speaking") : at("#s-people .chat", .86, 0, 0, -.45, 14, "speaking"),
-    "s-yumi":    () => D() ? vp(22, 68, 22, "idle") : at("#plan .head", 1, 0, -.5, -.15, 9, "listening"),
-    "s-portal":  () => at("#mainPhone", .5, 0, 0, -.6, M() ? 9 : 10, "success"),
-    "s-since":   () => at("#litSince", .5, 0, 0, -.6, M() ? 10 : 14, "success"),
-    "s-team":    () => at("#s-team .team-grid", 1, 0, -.35, -.5, M() ? 8 : 11, "success"),
-    "s-quotes":  () => vp(50, M() ? 17 : 19, M() ? 11 : 17, "idle"),
-    "s-spot":    () => vp(50, 54, M() ? 22 : 32, "greeting"),
-    "s-pillars": () => M() ? at("#s-pillars", .8, 0, 0, 1, 15, "success") : at("#s-pillars", .74, .42, 0, 0, 36, "success"),
-    "close":     () => ({ ...at("#close", .5, 0, 0, 1.4, 12, "greeting"), hide: true })
+    "top":    () => at("#askLabel", 0, .5, .5, 0, M() ? 4.4 : 4.6, "greeting"),
+    "s-ask":  () => at("#planCard", 1, 0, -.45, -.38, M() ? 8 : 11, "listening"),
+    "s-team": () => at("#planCard", 1, 0, -.45, -.38, M() ? 8 : 11, "success", true)
   };
   const elCache = {};
   const place = p => {
-    const S = VH(p.s); let cx, cy;
-    if (p.sel) { const el = elCache[p.sel] || (elCache[p.sel] = $(p.sel)); const r = el.getBoundingClientRect(); cx = r.left + r.width * p.fx + p.ox * S; cy = r.top + r.height * p.fy + p.oy * S;
-      /* rides with its content, but never leaves the frame */
-      cy = Math.min(Math.max(cy, VH(6) + S / 2), VH(91) - S / 2); }
-    else { cx = VW(p.x); cy = VH(p.y); }
+    const S = VH(p.s), el = elCache[p.sel] || (elCache[p.sel] = $(p.sel)), r = el.getBoundingClientRect();
+    let cx = r.left + r.width * p.fx + p.ox * S, cy = r.top + r.height * p.fy + p.oy * S;
     return { x: cx - S / 2, y: cy - S / 2, s: S, o: p.hide ? 0 : 1 };
   };
-  let B = 400; const setBase = () => { B = Math.round(VH(48)); yu.style.setProperty("--yb", B + "px"); };
+  let B = 400; const setBase = () => { B = Math.round(VH(30)); yu.style.setProperty("--yb", B + "px"); };
   setBase(); addEventListener("resize", setBase);
-
-  function enter(id) {
-    const p = PLACES[id] && PLACES[id](); if (!p) return;
-    setState(p.st);
-    const sec = document.getElementById(id); if (sec && sec.dataset.stage) stageName.textContent = sec.dataset.stage;
-  }
+  const enter = id => { const p = PLACES[id] && PLACES[id](); if (p) setState(p.st); const sec = document.getElementById(id); if (sec && sec.dataset.stage) stageName.textContent = sec.dataset.stage; };
+  ["s-eng", "s-learn", "s-after", "s-portal", "close"].forEach(id => ScrollTrigger.create({ trigger: "#" + id, start: "top 55%", end: "bottom 55%", onEnter: () => enter(id), onEnterBack: () => enter(id) }));
   enter("top");
-
-  /* one controller: segments in document order; position from smoothed scroll, eased, then damped per frame */
   const segs = [];
-  function travel(id, prevId, start = "top bottom", end = "top 35%") {
-    const el = document.getElementById(id); if (!el) return;
-    segs.push({ st: ScrollTrigger.create({ trigger: el, start, end }), from: prevId, to: id });
-    ScrollTrigger.create({ trigger: el, start: "top 55%", end: "bottom 55%", onEnter: () => enter(id), onEnterBack: () => enter(id) });
-  }
-  const ease = gsap.parseEase("sine.inOut");
-  /* light or dark under a point: dark fields, plus photos and video by their marked tone */
-  const toneDark = (x, y) => {
-    const el = document.elementsFromPoint(x, y).find(e => !e.closest(".nav, .bar, .yu, .sidetab")); if (!el) return false;
-    const g = el.closest(".grow");
-    if (g) { const f = g.querySelector(".frame"), r = f.getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom && f.querySelector("[data-tone]").dataset.tone === "dark"; }
-    const m = el.closest("[data-tone]"); if (m) return m.dataset.tone === "dark";
-    return !!el.closest(".dark, .curtain");
+  const travel = (id, prevId, start, end) => {
+    segs.push({ st: ScrollTrigger.create({ trigger: "#" + id, start, end }), from: prevId, to: id });
+    ScrollTrigger.create({ trigger: "#" + id, start: "top 55%", end: "bottom 55%", onEnter: () => enter(id), onEnterBack: () => enter(id) });
   };
-  const onMedia = (x, y) => { const el = document.elementsFromPoint(x, y).find(e => !e.closest(".nav, .bar, .yu, .sidetab")); if (!el) return false;
-    const g = el.closest(".grow"); if (g) { const r = g.querySelector(".frame").getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; }
-    return !!el.closest(".spot"); };
+  const ease = gsap.parseEase("sine.inOut");
+  const DARK = ".dark, .curtain";
+  const under = (x, y) => document.elementsFromPoint(x, y).find(e => !e.closest(".nav, .bar, .yu, .sidetab"));
+  const toneDark = (x, y) => { const el = under(x, y); if (!el) return false; const g = el.closest(".grow"); if (g) { const r = g.querySelector(".frame").getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; } const m = el.closest("[data-tone]"); if (m) return m.dataset.tone === "dark"; return !!el.closest(DARK); };
+  const onMedia = (x, y) => { const el = under(x, y); if (!el) return false; const g = el.closest(".grow"); if (g) { const r = g.querySelector(".frame").getBoundingClientRect(); return x > r.left && x < r.right && y > r.top && y < r.bottom; } return false; };
   let isDark = false, navDark = null, barDark = null, frame = 0, last = performance.now();
   const cur = place(PLACES.top());
   gsap.ticker.add(() => {
@@ -630,110 +498,67 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
     if (bd !== barDark) { barDark = bd; document.body.classList.toggle("bar-dark", bd); }
     if (d !== isDark) { isDark = d; yuA.toggleAttribute("on-dark", d); }
   });
-  function lit(el, trig, opts = {}) {
-    const on = el.closest(".dark") ? "#F5F5F7" : "#111112";
-    gsap.to($$(".w", el), { color: on, stagger: .12, ease: "none", scrollTrigger: { trigger: trig || el, start: opts.start || "top 78%", end: opts.end || "center 45%", scrub: true } });
-  }
+  const lit = (el, trig, opts = {}) => { const on = el.closest(".dark") ? "#F5F5F7" : "#111112"; gsap.to($$(".w", el), { color: on, stagger: .12, ease: "none", scrollTrigger: { trigger: trig || el, start: opts.start || "top 80%", end: opts.end || "center 50%", scrub: true } }); };
 
-  /* S1 hero: curtain rises */
-  gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=70%", scrub: .6, pin: true } })
-    .to(".hero-team figure", { y: (i) => -50 - i * 14, opacity: .25, ease: "none", stagger: .02, duration: .5 }, 0)
-    .to(".hero-copy", { y: -60, opacity: .15, ease: "none", duration: .6 }, .2)
-    .to(".curtain", { yPercent: -100, ease: "power2.inOut", duration: .6 }, .4);
+  /* S1: photo drifts, cards rise; on desktop the curtain carries us into the question */
+  gsap.from(".hero .copy > *, .preview, .teamrow", { y: 36, opacity: 0, stagger: .08, duration: 1.1, ease: "expo.out", delay: .1 });
+  gsap.fromTo("#heroImg", { scale: 1.08 }, { scale: 1, duration: 2.4, ease: "power2.out" });
+  gsap.matchMedia().add("(min-width: 981px)", () => {
+    gsap.timeline({ scrollTrigger: { trigger: ".hero", start: "top top", end: "+=60%", scrub: .6, pin: true } })
+      .to(".hero .hscene", { y: -50, ease: "none", duration: .5 }, 0)
+      .to(".hero .copy", { y: -30, opacity: .2, ease: "none", duration: .5 }, .25)
+      .to(".curtain", { yPercent: -101, ease: "power2.inOut", duration: .55 }, .45);
+  });
 
-  gsap.from(".hero-team figure", { y: 50, opacity: 0, stagger: .08, duration: 1.1, ease: "expo.out", delay: .1 });
-  /* S2 statement */
-  travel("s-stmt", "top", "top 75%", "top top");
-  gsap.timeline({ scrollTrigger: { trigger: "#s-stmt", start: "top top", end: "+=120%", scrub: .6, pin: true } })
-    .to("#litStmt .w", { color: "#F5F5F7", stagger: .1, ease: "none", duration: .6 })
-    .to("#s-stmt .oring", { scale: 1.08, opacity: .4, duration: .6, ease: "none" }, 0)
-    .to("#litStmt", { scale: .9, opacity: 0, duration: .25, ease: "power1.in" }, .78);
+  /* S2: the dialogue plays with the scroll, and the itinerary fills in beside it */
+  travel("s-ask", "top", "top 85%", "top top");
+  const msgs = $$("#dialog .m"), rows = $$("#planCmp tbody tr");
+  gsap.matchMedia().add("(min-width: 981px)", () => {
+    gsap.set(msgs, { opacity: 0, y: 16 }); gsap.set("#planCard", { opacity: .25 }); gsap.set(rows, { opacity: 0, y: 10 });
+    const tl = gsap.timeline({ scrollTrigger: { trigger: "#s-ask .ask-pin", start: "top top", end: "+=260%", scrub: .5, pin: true,
+      onUpdate: self => { const shown = msgs.filter(m => +gsap.getProperty(m, "opacity") > .5), last = shown[shown.length - 1]; setState(self.progress > .8 ? "success" : last ? last.dataset.st : "idle"); } } });
+    msgs.forEach((m, i) => tl.to(m, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, i * .7));
+    tl.to("#planCard", { opacity: 1, duration: .4 }, 2.2)
+      .to(rows, { opacity: 1, y: 0, stagger: .25, duration: .4, ease: "power2.out" }, 2.4)
+      .to({}, { duration: .9 });
+    return () => gsap.set([msgs, rows, "#planCard"], { clearProps: "all" });
+  });
 
-  /* S3 / S5: inset frame grows to full-bleed */
-  function grow(id, prevId) {
-    travel(id, prevId);
-    const s = document.getElementById(id), v = $("video", s);
-    if (v) ScrollTrigger.create({ trigger: s, start: "top bottom", end: "bottom top", onToggle: t => t.isActive ? v.play().catch(() => {}) : v.pause() });
-    gsap.timeline({ scrollTrigger: { trigger: s, start: "top top", end: "+=130%", scrub: .6, pin: true } })
-      .to($(".frame", s), { width: "100vw", height: "100vh", borderRadius: 0, ease: "power2.inOut", duration: .55 })
-      .to($(".shade", s), { opacity: 1, duration: .3 }, .3)
-      .to($(".corner-note.tl", s), { opacity: 0, duration: .2 }, 0)
-      .fromTo($(".over", s), { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, .5)
-      .to($(".corner-note.br", s), { opacity: 1, duration: .15 }, .75)
-      .to({}, { duration: .2 });
-  }
-  grow("s-learn", "s-stmt");
+  /* S3: the counsellor's first words, then the team */
+  travel("s-team", "s-ask", "top 70%", "top 25%");
+  lit($("#litTeam"));
+  gsap.from(".pickup > *", { y: 50, opacity: 0, stagger: .12, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".pickup", start: "top 82%" } });
+  gsap.from(".team-grid figure", { y: 50, opacity: 0, stagger: .07, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".team-grid", start: "top 88%" } });
 
-  /* S4 영어: leader lines run from each callout to the edge of 유미 AI */
-  function placeLeads() {
-    const sec = $("#s-eng"), sr = sec.getBoundingClientRect(), P = PLACES["s-eng"](), R = VH(P.s) * .42;
-    const cx = VW(P.x) - sr.left, cy = VH(P.y);
-    [["c1", "l1", "r"], ["c2", "l2", "l"], ["c3", "l3", "r"]].forEach(([c, l, side]) => {
-      const r = $("." + c, sec).getBoundingClientRect(), ax = (side === "r" ? r.right + 14 : r.left - 14) - sr.left, ay = r.top - sr.top + 13;
-      const dx = cx - ax, dy = cy - ay, len = Math.hypot(dx, dy), ex = cx - dx / len * R, ey = cy - dy / len * R;
-      const ln = $("#" + l); ln.setAttribute("x1", ax); ln.setAttribute("y1", ay); ln.setAttribute("x2", ex); ln.setAttribute("y2", ey);
-    });
-  }
-  ScrollTrigger.addEventListener("refresh", placeLeads);
-  /* S4 영어 */
-  travel("s-eng", "s-learn", "top 90%", "top top");
-  gsap.timeline({ scrollTrigger: { trigger: "#s-eng", start: "top top", end: "+=220%", scrub: .6, pin: true } })
+  /* S4: a day in Australia */
+  gsap.timeline({ scrollTrigger: { trigger: "#s-eng", start: "top top", end: "+=170%", scrub: .6, pin: true } })
     .fromTo(".marquee", { xPercent: 4 }, { xPercent: -62, ease: "none", duration: 1 }, 0)
-    .fromTo(".yu-tilt", { rotateY: -24, rotateZ: -4 }, { rotateY: 24, rotateZ: 4, ease: "sine.inOut", duration: .9 }, 0)
-    .to(".c1, #l1", { opacity: 1, duration: .06 }, .12).fromTo("#l1", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .1 }, .12).to(".c1, #l1", { opacity: 0, duration: .06 }, .42)
-    .to(".c2, #l2", { opacity: 1, duration: .06 }, .4).fromTo("#l2", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .1 }, .4).to(".c2, #l2", { opacity: 0, duration: .06 }, .7)
-    .to(".c3, #l3", { opacity: 1, duration: .06 }, .68).fromTo("#l3", { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .1 }, .68)
-    .to(".yu-tilt", { rotateY: 0, rotateZ: 0, duration: .1 }, .9);
+    .to(".c1", { opacity: 1, duration: .07 }, .1).to(".c1", { opacity: 0, duration: .07 }, .42)
+    .to(".c2", { opacity: 1, duration: .07 }, .4).to(".c2", { opacity: 0, duration: .07 }, .72)
+    .to(".c3", { opacity: 1, duration: .07 }, .7);
+  gsap.timeline({ scrollTrigger: { trigger: "#s-learn", start: "top top", end: "+=110%", scrub: .6, pin: true } })
+    .to("#s-learn .frame", { width: "100vw", height: "100vh", borderRadius: 0, ease: "power2.inOut", duration: .55 })
+    .to("#s-learn .shade", { opacity: 1, duration: .3 }, .3)
+    .fromTo("#s-learn .over", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: .3, ease: "power3.out" }, .5)
+    .to({}, { duration: .25 });
+  lit($("#litAfter"));
+  gsap.from(".bento > *", { y: 60, opacity: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".bento", start: "top 82%" } });
 
-  /* S5 생활 */
-  grow("s-life", "s-eng");
-  gsap.fromTo("#outline", { xPercent: 0 }, { xPercent: -38, ease: "none", scrollTrigger: { trigger: ".places", start: "top bottom", end: "bottom top", scrub: true } });
-  $$(".trio figure").forEach((f, i) => gsap.fromTo(f, { y: 80 + i * 40 }, { y: -40 - i * 30, ease: "none", scrollTrigger: { trigger: ".places", start: "top bottom", end: "bottom top", scrub: true } }));
-
-  /* S6 사람 */
-  travel("s-people", "s-life");
-  lit($("#litPeople"));
-  gsap.from(".bento > *", { y: 60, opacity: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".bento", start: "top 80%" } });
-
-  /* S7 유미 AI */
-  travel("s-yumi", "s-people", "top 90%", "top top");
-  const msgs = $$("#thread > *");
-  gsap.matchMedia().add("(min-width: 901px)", () => {
-    gsap.set(msgs, { opacity: 0, y: 18 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: "#s-yumi .ai-pin", start: "top top", end: "+=" + (msgs.length * 55 + 160) + "%", scrub: .5, pin: true,
-      onUpdate: self => {
-        const shown = msgs.filter(m => +gsap.getProperty(m, "opacity") > .5), last = shown[shown.length - 1];
-        setState(self.progress > .86 ? "success" : last ? last.dataset.st : "idle");
-        $("#plan").classList.toggle("on", self.progress > .9);
-      } } });
-    msgs.forEach((m, i) => tl.to(m, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, i * .6));
-    tl.to("#thread", { opacity: 0, y: -40, duration: .6 }, msgs.length * .6 + .3)
-      .to("#plan", { opacity: 1, duration: .5 }, "<.2")
-      .from("#plan .itin-path", { y: 40, stagger: .15, duration: .6, ease: "power3.out" }, "<")
-      .to({}, { duration: .8 });
-    return () => gsap.set(msgs, { clearProps: "all" });
-  });
-  gsap.matchMedia().add("(max-width: 900px)", () => {
-    msgs.forEach(m => gsap.from(m, { opacity: 0, y: 16, duration: .5, scrollTrigger: { trigger: m, start: "top 88%", onEnter: () => setState(m.dataset.st) } }));
-  });
-
-  /* S8 포털 */
+  /* S5: portal phone, hold on each screen then glide */
   lit($("#litPortal"), $(".portal-intro"), { start: "top 80%", end: "bottom 55%" });
-  travel("s-portal", "s-yumi", "top bottom", "top 20%");
   const caps = $$("#pcap > div"), screen = $("#mainPhone .screen");
   const sizeFeed = () => feed.style.setProperty("--h", screen.clientHeight + "px");
   sizeFeed();
   gsap.matchMedia().add("(min-width: 981px)", () => {
-    let cur = 0;
-    gsap.timeline({ scrollTrigger: { trigger: "#portalPin", start: "top top", end: "+=320%", scrub: .5, pin: true, invalidateOnRefresh: true, onRefresh: sizeFeed,
+    let c = 0;
+    gsap.timeline({ scrollTrigger: { trigger: "#portalPin", start: "top top", end: "+=300%", scrub: .5, pin: true, invalidateOnRefresh: true, onRefresh: sizeFeed,
       onUpdate: self => {
-        /* hold on each screen, then glide to the next: screens never rest half-scrolled */
         const n = EY.screens.length - 1, q = Math.min(1, Math.max(0, (self.progress - .08) / .9)) * n, seg = Math.min(n - 1, Math.floor(q)), f = q - seg;
         const t = Math.min(1, Math.max(0, (f - .55) / .45)), e = t * t * (3 - 2 * t);
         gsap.set(feed, { y: -screen.clientHeight * (seg + e) });
-        const i = Math.round(seg + e); if (i !== cur) { caps[cur].classList.remove("on"); caps[i].classList.add("on"); cur = i; }
+        const i = Math.round(seg + e); if (i !== c) { caps[c].classList.remove("on"); caps[i].classList.add("on"); c = i; }
       } } })
-      .from("#mainPhone", { yPercent: 16, rotateX: 16, duration: .1, ease: "power2.out" }, 0)
+      .from("#mainPhone", { yPercent: 14, rotateX: 14, duration: .1, ease: "power2.out" }, 0)
       .from(".phones .side", { opacity: 0, x: (i) => i ? -60 : 60, duration: .1 }, 0)
       .to({}, { duration: .9 });
   });
@@ -743,31 +568,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
     return () => clearInterval(t);
   });
 
-  /* S9 since */
-  travel("s-since", "s-portal");
-  lit($("#litSince"));
-
-  /* S9b counsellors */
-  travel("s-team", "s-since");
-  lit($("#litTeam"));
-  gsap.from(".team-grid figure", { y: 60, opacity: 0, stagger: .08, duration: 1, ease: "expo.out", scrollTrigger: { trigger: ".team-grid", start: "top 85%" } });
-
-  /* S10 quotes, one at a time */
-  travel("s-quotes", "s-team", "top bottom", "top top");
-  const qs = $$(".q"), qtl = gsap.timeline({ scrollTrigger: { trigger: "#s-quotes", start: "top top", end: "+=220%", scrub: .5, pin: true } });
-  qs.forEach((q, i) => { qtl.fromTo(q, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .08 }, i); if (i < qs.length - 1) qtl.to(q, { opacity: 0, y: -24, duration: .08 }, i + .92); });
-
-  /* S11 spotlight + pillars */
-  travel("s-spot", "s-quotes");
-  gsap.fromTo("#s-spot video", { scale: 1.18 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#s-spot", start: "top bottom", end: "bottom top", scrub: true } });
-  ScrollTrigger.create({ trigger: "#s-spot", start: "top top", end: "bottom top", pin: true, pinSpacing: false });
-  travel("s-pillars", "s-spot", "top bottom", "top 30%");
-  gsap.from(".pillars .line span", { yPercent: 105, stagger: .18, ease: "power3.out", scrollTrigger: { trigger: ".pillars", start: "top 85%", end: "bottom 70%", scrub: .6 } });
-
-  /* S12 close */
-  travel("close", "s-pillars", "top bottom", "top 50%");
-  gsap.from(".links a", { y: 30, opacity: 0, stagger: .04, duration: .8, ease: "expo.out", scrollTrigger: { trigger: ".links", start: "top 88%" } });
-
+  gsap.from(".close .two, .links a", { y: 30, opacity: 0, stagger: .04, duration: .8, ease: "expo.out", scrollTrigger: { trigger: ".close", start: "top 70%" } });
   let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(() => ScrollTrigger.refresh(), 200); });
 })();
 </script>

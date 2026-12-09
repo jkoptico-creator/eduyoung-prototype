@@ -5,14 +5,14 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>에듀영 포털 · 화면 미리보기</title>
-<meta name="claude:search" content="에듀영 학생 포털 화면 미리보기. 휴대폰 목업으로 홈, 여정표, 서류, 상담, 유미 AI, 도착 준비 화면을 보여 주는 앱 UI 시안이에요.">
+<meta name="claude:search" content="에듀영 학생 포털 화면 미리보기. 휴대폰 목업으로 홈, 여정표, 서류, 상담, 유미 AI, 도착 준비 화면을 보여 주는 화면 미리보기예요.">
 <link rel="stylesheet" href="assets/ey.css">
 <style>
 body{background:var(--paper)}
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(245,245,247,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
 .top .wrap{display:flex;align-items:center;gap:16px}
 .top img{height:22px;width:auto}
-.top .back{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted)}
+.top .back{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#55555A}
 .intro{display:grid;grid-template-columns:1fr auto;gap:clamp(32px,6vw,96px);align-items:center;padding:80px 0 100px}
 .intro .headline{margin-top:14px}
 .intro .lead{margin-top:18px}
@@ -30,23 +30,18 @@ body{background:var(--paper)}
 .shot .num{margin-top:26px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--teal-dark)}
 .shot h3{margin-top:4px;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
 .shot p{margin-top:6px;font-size:14.5px;color:var(--muted);max-width:22em}
-.notes{padding:56px 0 120px;border-top:1px solid var(--line)}
-.notes ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
-.notes li{padding:22px;border-radius:20px;background:#fff;font-size:14.5px;color:var(--text)}
-.notes li b{display:block;font-size:15.5px;color:var(--ink);margin-bottom:6px}
-@media (max-width:980px){.intro{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.notes ul{grid-template-columns:1fr}}
-@media (max-width:620px){.gallery{grid-template-columns:1fr}}
+@media (max-width:980px){.intro{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}@media (max-width:620px){.gallery{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><img src="assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span class="badge badge-soon">출시 예정</span><a class="back" href="index.html#portal">← 메인으로</a></div></header>
+<header class="top"><div class="wrap"><img src="assets/logo/eduyoung-inline-color.svg" alt="EduYoung"><span class="badge badge-soon">출시 예정</span><a class="back" href="index.html#s-portal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px"><path d="M13 8H3M7 4L3 8l4 4"/></svg>메인으로</a></div></header>
 
 <main class="wrap">
   <section class="intro">
     <div>
-      <h1 class="headline">유학이,<br>손안에.</h1>
-      <p class="lead">유미 AI와 만든 여정표, 서류, 담당 상담사와의 대화가 한곳에 모여요. 지금 어디쯤인지 언제든 확인할 수 있어요.</p>
-      <div class="meta-row"><span class="badge badge-sample">샘플 데이터</span><span class="badge badge-draft">디자인 시안 v1</span></div>
+      <h1 class="headline">등록 후에는,<br>학생 포털에서</h1>
+      <p class="lead">등록 후 내 여정표, 필요한 서류, 다음 상담 일정을 확인하는 곳이에요.</p>
+      <div class="meta-row"><a class="btn btn-primary" href="notify.html">출시 알림 받기</a><span class="badge badge-sample" style="align-self:center">예시 화면</span></div>
     </div>
     <div class="live">
       <div class="phone"><div class="screen" id="live"></div></div>
@@ -58,19 +53,12 @@ body{background:var(--paper)}
   <section aria-labelledby="gTitle">
     <div class="gallery-head">
       <h2 class="title" id="gTitle">여섯 개의 화면</h2>
-      <p class="lead" style="font-size:16px">출발 전부터 도착할 때까지, 학생이 가장 자주 여는 화면이에요.</p>
+      <p class="lead" style="font-size:16px">등록 후부터 도착할 때까지 자주 여는 화면이에요.</p>
     </div>
     <div class="gallery" id="gallery"></div>
   </section>
 
-  <section class="notes" aria-labelledby="nTitle">
-    <h2 class="title" id="nTitle">디자인 원칙</h2>
-    <ul>
-      <li><b>지금 단계가 먼저</b>홈 화면 첫 줄은 항상 "지금 어디쯤인지"예요. 진행률 링은 로고의 그라데이션 O를 그대로 써요.</li>
-      <li><b>사람이 확인하는 구조</b>여정표에는 "상담사 확인" 표시가 붙고, 비자처럼 개인마다 다른 내용은 화면에 단정해서 쓰지 않아요.</li>
-      <li><b>유미 AI는 언제나 한 탭 거리</b>모든 화면 아래 탭에서 유미 AI를 바로 열 수 있어요. 유미 AI의 표정은 대화 상태에 따라 바뀌어요.</li>
-    </ul>
-  </section>
+
 </main>
 
 <script src="assets/eduyoung-agent.js"></script>
@@ -80,12 +68,12 @@ body{background:var(--paper)}
   const S = EY.screens;
   const names = { home: "홈", journey: "여정표", docs: "서류", counsel: "상담", yumi: "유미 AI", arrival: "도착 준비" };
   const desc = {
-    home: "진행률 링으로 지금 단계를 보여주고, 다음 할 일과 예정된 상담을 바로 아래에 둬요.",
-    journey: "유미 AI와 만든 여정표가 그대로 저장돼요. 끝낸 단계, 지금 단계, 남은 단계가 한눈에 구분돼요.",
-    docs: "필요한 서류를 체크리스트로 보여주고, 사진을 찍어 바로 올릴 수 있어요.",
-    counsel: "담당 상담사와 메시지를 주고받고, 상담 예약도 같은 화면에서 확인해요.",
-    yumi: "궁금한 게 생기면 바로 유미 AI에게 물어요. 상담사 확인이 필요한 질문은 상담사에게 넘겨요.",
-    arrival: "항공권, 숙소, 공항에서 숙소까지, 첫 주 할 일을 출발 전에 점검해요."
+    home: "지금 어느 단계인지, 다음에 할 일과 예정된 상담이 바로 보여요.",
+    journey: "상담 때 정한 경로가 저장돼요. 끝낸 단계와 남은 단계를 한눈에 봐요.",
+    docs: "제출할 서류를 확인하고, 사진을 찍어 바로 올려요.",
+    counsel: "담당 상담사와 메시지를 주고받고, 다음 상담 일정을 확인해요.",
+    yumi: "궁금한 게 생기면 유미 AI에게 바로 물어봐요. 상담사 확인이 필요한 질문은 담당자에게 이어져요.",
+    arrival: "항공권, 숙소, 공항에서 숙소까지 가는 길, 첫 주 할 일을 출발 전에 점검해요."
   };
 
   // live phone with selectable screens

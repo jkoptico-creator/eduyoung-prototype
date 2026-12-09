@@ -6,32 +6,39 @@ window.EY = (() => {
     alert: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M8 4v5M8 12v.01"/></svg>',
     flag: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14V2.5M4 3h7.5l-1.8 3 1.8 3H4"/></svg>'
   };
+  /* Sample student 지민. Nothing here states tuition, entry requirements or intake dates as fact:
+     anything that depends on a school is marked for checking. */
   const itinerary = {
-    title: "나의 유학 여정표",
+    title: "지민 님의 브리즈번 유학 여정표",
     student: "지민",
-    goal: "간호 · 브리즈번 · 2027년 7월 출발 목표",
+    goal: "간호학 · 브리즈번 · 2027년 7월 시작 희망",
+    summary: "한국에서 대학을 졸업했고, 영어 시험은 아직 보지 않았습니다.",
+    facts: [["관심 과정", "간호학"], ["희망 도시", "브리즈번"], ["목표 시기", "2027년 7월"], ["학력", "한국 대학 졸업"], ["영어 시험", "아직 안 봄"]],
+    options: ["어학 과정 후 간호학 지원", "간호학 과정에 바로 지원"],
+    compare: [
+      { q: "7월에 무엇을 시작할 수 있나요?", a: "7월 시작이 가능한 어학 과정을 알아봅니다.", b: "희망 학교에 7월 간호학 입학 회차가 있는지 확인합니다.", check: ["", "학교 확인 필요"] },
+      { q: "지금 확인할 것은 무엇인가요?", a: "현재 영어 수준, 예상 어학 기간, 이후 간호학 지원 조건", b: "학교별 영어 성적 요건, 이전 학위 인정 여부, 지원 마감일", check: ["학교 확인 필요", "학교 확인 필요"] },
+      { q: "비용은 어떻게 달라지나요?", a: "어학비와 해당 기간의 생활비를 함께 고려합니다.", b: "간호학 학비와 입학 전 영어 시험 등 준비 비용을 확인합니다.", check: ["학비 확인 필요", "학비 확인 필요"] },
+      { q: "상담사와 무엇을 의논하나요?", a: "어학 과정을 마친 뒤 희망하는 간호학 입학 시기에 맞출 수 있는지", b: "현재 준비 상황으로 어느 학교의 어느 입학 회차를 목표로 할지", check: ["", ""] }
+    ],
+    common: ["상담에서 두 경로 중 방향 정하기", "영어 수준 확인", "학교 선택, 입학 신청", "입학 허가", "학생 비자 준비", "출국 준비 (항공 · 숙소 · 보험)", "도착 후 현지 지원"],
+    open: ["학교별 영어 요건과 7월 입학 가능 여부", "이전 학위가 간호학 입학에 어떻게 인정되는지", "학생 비자 조건 (개인별 확인)"],
     paths: [
-      { key: "A", name: "영어 먼저", tag: "어학 과정으로 시작", steps: [
-        { t: "무료 상담" },
-        { t: "영어 수준 확인" },
-        { t: "어학원 선택, 입학 신청" },
-        { t: "입학 허가" },
-        { t: "비자 준비", who: "상담사와 함께" },
-        { t: "출국 준비", who: "항공 · 숙소 · 보험" },
-        { t: "출국, 어학 과정 시작" },
-        { t: "본 과정 진학", goal: true }
+      { key: "A", name: "어학 과정 후 간호학 지원", tag: "7월에 어학 과정으로 시작", steps: [
+        { t: "상담에서 방향 정하기" }, { t: "영어 수준 확인" }, { t: "어학원 선택, 입학 신청" }, { t: "입학 허가" },
+        { t: "학생 비자 준비" }, { t: "출국 준비" }, { t: "어학 과정 시작" }, { t: "간호학 지원", goal: true }
       ]},
-      { key: "B", name: "바로 과정", tag: "본 과정으로 바로 시작", steps: [
-        { t: "무료 상담" },
-        { t: "영어 수준 확인" },
-        { t: "과정 선택, 입학 신청" },
-        { t: "입학 허가" },
-        { t: "비자 준비", who: "상담사와 함께" },
-        { t: "출국 준비", who: "항공 · 숙소 · 보험" },
-        { t: "출국, 본 과정 시작", goal: true }
+      { key: "B", name: "간호학 과정에 바로 지원", tag: "영어 요건을 갖춰 바로 지원", steps: [
+        { t: "상담에서 방향 정하기" }, { t: "영어 시험 준비" }, { t: "학교 선택, 입학 신청" }, { t: "입학 허가" },
+        { t: "학생 비자 준비" }, { t: "출국 준비" }, { t: "간호학 시작", goal: true }
       ]}
     ]
   };
+  /* Confirmed counsellors. "area" stays empty until the team confirms each person's main areas. */
+  const team = [
+    { k: "simon", n: "Simon", area: "" }, { k: "jane", n: "Jane", area: "" }, { k: "harry", n: "Harry", area: "" },
+    { k: "jimmy", n: "Jimmy", area: "" }, { k: "tevin", n: "Tevin", area: "" }
+  ];
 
   const pathHTML = (p, current = -1) => `
     <div class="itin-path">
@@ -71,7 +78,7 @@ window.EY = (() => {
 
     { id: "journey", caption: "유미 AI와 만든 여정표가 그대로.", html: `
       ${status}
-      <div class="app-head"><div><h4>나의 여정표</h4><div class="sub">경로 A · 영어 먼저</div></div><span class="badge badge-draft" style="height:22px;font-size:10px">상담사 확인</span></div>
+      <div class="app-head"><div><h4>나의 여정표</h4><div class="sub">어학 과정 후 간호학 지원</div></div><span class="badge badge-draft" style="height:22px;font-size:10px">상담사 확인</span></div>
       <div class="app-body">
         <div class="card mini-itin">
           ${itinerary.paths[0].steps.map((s, i) => `
@@ -136,5 +143,5 @@ window.EY = (() => {
     };
   }
 
-  return { itinerary, pathHTML, screens, mountPhone, I };
+  return { itinerary, team, pathHTML, screens, mountPhone, I };
 })();
