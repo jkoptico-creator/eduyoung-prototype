@@ -2,11 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상담사와 이야기하기 · 에듀영</title>
 <meta name="claude:search" content="에듀영 상담 신청 화면 프로토타입. 브리즈번 상담팀에게 상담을 신청하면서 유미 AI로 만든 여정표 중 어떤 내용을 담당자와 공유할지 직접 고르고, 연락 방법과 상담 방식을 적는 양식이에요.">
-<link rel="stylesheet" href="assets/ey.css?v=20261209c">
+<link rel="stylesheet" href="assets/ey.css?v=20261209d">
 <style>
 body{background:var(--paper)}
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(247,247,247,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
@@ -106,20 +105,20 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-of
   </form>
 </main>
 
-<script src="assets/screens.js?v=20261209c"></script>
+<script src="assets/screens.js?v=20261209d"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const qs = new URLSearchParams(location.search), it = EY.itinerary;
+  const qs = new URLSearchParams(location.search), draft = qs.get("with") === "draft" ? EY.loadDraft() : null, it = draft || EY.itinerary;
   $("#faces").innerHTML = EY.team.map(p => `<img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사">`).join("");
 
   const items = [
-    { id: "said", t: "말씀해 주신 내용", d: it.summary + " (간호학 · 브리즈번 · 2027년 7월)" },
+    { id: "said", t: draft ? "내 질문과 정리된 내용" : "말씀해 주신 내용", d: draft ? it.summary + " · " + it.goal : it.summary + " (간호학 · 브리즈번 · 2027년 7월)" },
     { id: "cmp", t: "두 경로 비교", d: it.options.join(" / ") },
     { id: "open", t: "상담 때 확인할 항목", d: it.open.join(", ") }
   ];
-  const hasPlan = qs.get("with") === "itinerary" || qs.get("topic") === "visa";
+  const hasPlan = !!draft || qs.get("with") === "itinerary" || qs.get("topic") === "visa";
   $("#share").innerHTML = items.map(x => `<label class="opt"><input type="checkbox" name="share" value="${x.id}" ${hasPlan ? "checked" : ""}><div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></label>`).join("");
   $("#noPlan").hidden = hasPlan;
   if (qs.get("topic") === "visa") document.querySelector('input[name=topic][value=visa]').checked = true;

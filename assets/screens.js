@@ -40,6 +40,94 @@ window.EY = (() => {
     { k: "jimmy", n: "Jimmy", area: "" }, { k: "tevin", n: "Tevin", area: "" }
   ];
 
+
+  /* Draft engine: turns the visitor's own question into a first answer and a draft itinerary.
+     Rule-based and honest: it only uses what the visitor wrote; anything unknown is shown as unknown,
+     and anything that depends on a school stays marked for checking. */
+  const hasBatchim = w => { const c = (w || "").trim().slice(-1).charCodeAt(0); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; };
+  const j = (w, a, b) => w + (hasBatchim(w) ? a : b);
+  const CITIES = ["브리즈번", "골드코스트", "시드니", "멜버른", "퍼스", "애들레이드", "케언즈", "호바트", "캔버라", "다윈", "선샤인코스트", "타운즈빌"];
+  const FIELDS = [
+    [/간호|너싱|nursing/i, "간호학"], [/유아교육|차일드\s?케어|보육/i, "유아교육"], [/요리|셰프|쿠커리|cookery|조리/i, "요리(쿠커리)"],
+    [/IT|컴퓨터|프로그래밍|소프트웨어|개발자|데이터/i, "IT"], [/회계|accounting/i, "회계"], [/경영|비즈니스|business|MBA/i, "경영"],
+    [/디자인|design/i, "디자인"], [/공학|엔지니어|engineering/i, "공학"], [/미용|헤어|뷰티/i, "미용"], [/호텔|관광|hospitality/i, "호텔·관광"],
+    [/사회복지|복지/i, "사회복지"], [/물리치료|약학|의료/i, "보건·의료"], [/교육학|교사|티칭/i, "교육학"], [/심리/i, "심리학"]
+  ];
+  function buildDraft(q) {
+    const text = String(q || "").trim();
+    const city = CITIES.find(c => text.includes(c)) || "";
+    const tm = text.match(/(내년|올해|후년|\d{4}년)?\s*(\d{1,2})\s*월/);
+    const time = tm ? (tm[1] ? tm[1] + " " : "") + tm[2] + "월" : (/(내년|올해|후년)/.exec(text) || [""])[0];
+    const child = /자녀|아이|아들|딸|중학생|고등학생|초등학생|중\d|고\d|초\d/.test(text);
+    const gm = text.match(/(초등학생|중학생|고등학생|(초|중|고)\s?\d학년|(초|중|고)\d)/);
+    const grade = gm ? gm[0] : "";
+    let field = ""; for (const [re, name] of FIELDS) if (re.test(text)) { field = name; break; }
+    const lang = /어학연수|어학원|영어\s?공부|영어\s?연수/.test(text), wh = /워홀|워킹\s?홀리데이/.test(text);
+    const ielts = text.match(/(IELTS|아이엘츠|PTE|토플|TOEFL)\s*([\d.]+)?/i);
+    const english = ielts ? ielts[0] : /시험.*(안|아직)|(안|아직).*시험/.test(text) ? "아직 안 봄" : "";
+    const kind = child ? "child" : wh ? "wh" : lang && !field ? "lang" : field ? "course" : "open";
+    const T = time || "희망 시기", F = field || "희망 과정", C = city || "호주";
+    const ask = english ? "" : "최근에 본 영어 시험이 있나요?";
+    const reply = {
+      course: `${city ? city + "에서 " : ""}${j(F, "을", "를")} ${time ? time + "에 " : ""}시작하는 방법을 두 가지로 나눠 볼게요. 지금 영어 성적으로 바로 지원할 수 있는 과정이 있는지, 영어를 먼저 준비하는 게 나은지에 따라 일정이 달라져요. ${ask || "말씀하신 성적을 기준으로 학교별 요건을 확인할 항목으로 표시해 둘게요."}`,
+      child: `${grade ? grade + " " : ""}자녀의 ${city ? city + " " : ""}유학을 생각하고 계시는군요. 현지 학교에 바로 입학하는 방법과, 영어 과정을 거쳐 입학하는 방법을 나눠 볼게요. ${grade ? "자녀의 지금 영어 수준은 어느 정도인가요?" : "자녀의 지금 학년과 영어 수준을 알려주시겠어요?"}`,
+      lang: `${city ? city + "에서 " : ""}${time ? time + "부터 " : ""}어학연수를 생각하고 계시는군요. 일반 영어 과정과, 시험이나 진학을 준비하는 영어 과정은 목표와 기간이 달라요. 어학연수를 마친 뒤에 하고 싶은 일이 있나요?`,
+      wh: `${city ? city + "에서 " : ""}워킹홀리데이를 생각하고 계시는군요. 바로 출발하는 방법과, 어학 과정을 먼저 듣고 출발하는 방법을 나눠 볼게요. 비자 조건은 개인 상황에 따라 달라서 확인할 항목으로 표시해 둘게요. 지금 영어는 어느 정도 하세요?`,
+      open: `${city ? city + "에서 " : ""}${time ? time + " " : ""}유학을 생각하고 계시는군요. 어떤 공부를 하고 싶은지에 따라 살펴볼 학교와 일정이 달라져요. 관심 있는 전공이나 과정이 있나요?`
+    }[kind];
+    const options = {
+      course: [`어학 과정 후 ${F} 지원`, `${F} 과정에 바로 지원`],
+      child: ["현지 학교에 바로 입학", "영어 과정을 거쳐 입학"],
+      lang: ["일반 영어 과정", "시험·진학 대비 영어 과정"],
+      wh: ["워킹홀리데이로 바로 출발", "어학 과정을 먼저 듣고 출발"],
+      open: ["어학 과정부터 시작", "희망 과정에 바로 지원"]
+    }[kind];
+    const N = "학교 확인 필요", P = "학비 확인 필요";
+    const compare = kind === "child" ? [
+      { q: `${T}에 무엇을 시작할 수 있나요?`, a: "희망 학교의 입학 회차와 학년 배정을 확인합니다.", b: "영어 과정 시작일과 이후 학교 입학 시기를 맞춰 봅니다.", check: [N, N] },
+      { q: "지금 확인할 것은 무엇인가요?", a: "자녀의 학년, 영어 수준, 학교별 입학 조건", b: "영어 과정 기간과 학교로 옮기는 조건", check: [N, N] },
+      { q: "비용은 어떻게 달라지나요?", a: "학비와 홈스테이·보호자 관련 비용을 함께 고려합니다.", b: "영어 과정비와 이후 학비를 함께 확인합니다.", check: [P, P] },
+      { q: "상담사와 무엇을 의논하나요?", a: "어느 지역, 어느 학교가 자녀에게 맞을지", b: "영어 과정을 마친 뒤 어느 학년으로 들어갈지", check: ["", ""] }
+    ] : kind === "lang" ? [
+      { q: `${T}에 무엇을 시작할 수 있나요?`, a: `${T} 시작이 가능한 일반 영어 과정을 알아봅니다.`, b: "시험·진학 대비 과정의 개강일을 확인합니다.", check: ["", N] },
+      { q: "지금 확인할 것은 무엇인가요?", a: "현재 영어 수준과 희망 기간", b: "목표 시험이나 진학 계획, 과정별 입학 수준", check: ["", N] },
+      { q: "비용은 어떻게 달라지나요?", a: "주당 수업료와 해당 기간의 생활비를 함께 고려합니다.", b: "과정 기간에 따라 수업료와 생활비가 달라집니다.", check: [P, P] },
+      { q: "상담사와 무엇을 의논하나요?", a: "어느 도시, 어느 어학원이 생활과 공부에 맞을지", b: "어학연수 뒤 진학이나 다음 단계로 이어갈지", check: ["", ""] }
+    ] : kind === "wh" ? [
+      { q: `${T}에 무엇을 시작할 수 있나요?`, a: "출발 시기와 첫 도시, 숙소를 정합니다.", b: `${T} 시작이 가능한 어학 과정을 알아봅니다.`, check: ["", ""] },
+      { q: "지금 확인할 것은 무엇인가요?", a: "워킹홀리데이 비자 조건 (개인별 확인)", b: "어학 과정 기간과 이후 비자 일정", check: ["비자 확인 필요", "비자 확인 필요"] },
+      { q: "비용은 어떻게 달라지나요?", a: "초기 정착 비용과 생활비를 준비합니다.", b: "어학비와 해당 기간의 생활비를 함께 고려합니다.", check: ["", P] },
+      { q: "상담사와 무엇을 의논하나요?", a: "첫 도시와 일자리, 숙소를 어떻게 정할지", b: "어학 과정을 얼마나 듣고 출발할지", check: ["", ""] }
+    ] : [
+      { q: `${T}에 무엇을 시작할 수 있나요?`, a: `${T} 시작이 가능한 어학 과정을 알아봅니다.`, b: `희망 학교에 ${T} ${F} 입학 회차가 있는지 확인합니다.`, check: ["", N] },
+      { q: "지금 확인할 것은 무엇인가요?", a: `현재 영어 수준, 예상 어학 기간, 이후 ${F} 지원 조건`, b: "학교별 영어 성적 요건, 이전 학력 인정 여부, 지원 마감일", check: [N, N] },
+      { q: "비용은 어떻게 달라지나요?", a: "어학비와 해당 기간의 생활비를 함께 고려합니다.", b: `${F} 학비와 입학 전 영어 시험 등 준비 비용을 확인합니다.`, check: [P, P] },
+      { q: "상담사와 무엇을 의논하나요?", a: `어학 과정을 마친 뒤 희망하는 ${F} 입학 시기에 맞출 수 있는지`, b: "현재 준비 상황으로 어느 학교의 어느 입학 회차를 목표로 할지", check: ["", ""] }
+    ];
+    const facts = (kind === "child"
+      ? [["대상", "자녀 유학"], ["학년", grade], ["희망 도시", city], ["목표 시기", time], ["영어 수준", ""]]
+      : [["관심 분야", kind === "lang" ? "어학연수" : kind === "wh" ? "워킹홀리데이" : field], ["희망 도시", city], ["목표 시기", time], ["영어 시험", english]]
+    ).map(([k, v]) => [k, v || "아직 모름"]);
+    const open = kind === "child" ? ["학교별 입학 학년과 회차", "보호자·홈스테이 조건", "학생 비자 조건 (개인별 확인)"]
+      : kind === "wh" ? ["워킹홀리데이 비자 조건 (개인별 확인)", "첫 도시의 숙소와 일자리 정보"]
+      : kind === "lang" ? ["어학원별 개강일과 반 배정 방식", "학생 비자 조건 (개인별 확인)"]
+      : [`학교별 영어 요건과 ${T} 입학 가능 여부`, `이전 학력이 ${F} 입학에 어떻게 인정되는지`, "학생 비자 조건 (개인별 확인)"];
+    const common = kind === "child"
+      ? ["상담에서 방향 정하기", "자녀의 영어 수준 확인", "학교 선택, 입학 신청", "입학 허가", "학생 비자 준비", "보호자·홈스테이 준비", "출국 준비", "도착 후 현지 지원"]
+      : kind === "wh" ? ["상담에서 방향 정하기", "비자 조건 확인", "출국 준비 (항공 · 숙소 · 보험)", "도착 후 현지 지원"]
+      : ["상담에서 방향 정하기", "영어 수준 확인", "학교 선택, 입학 신청", "입학 허가", "학생 비자 준비", "출국 준비 (항공 · 숙소 · 보험)", "도착 후 현지 지원"];
+    return {
+      draft: true, question: text, kind, reply,
+      title: kind === "child" ? `자녀의 ${city || "호주"} 유학 여정표` : kind === "wh" ? `나의 ${city ? city + " " : ""}워킹홀리데이 여정표` : kind === "lang" ? `나의 ${city || "호주"} 어학연수 여정표` : `나의 ${city || "호주"} 유학 여정표`,
+      goal: [kind === "child" ? (grade ? grade + " 자녀" : "자녀 유학") : kind === "lang" ? "어학연수" : kind === "wh" ? "워킹홀리데이" : field, city, time ? time + " 시작 희망" : ""].filter(Boolean).join(" · ") || "관심 과정과 시기는 아직 정하지 않았어요",
+      summary: `질문하신 내용: “${text}”`,
+      facts, options, compare, common, open, asker: "내가"
+    };
+  }
+  const DRAFT_KEY = "ey-draft-v1";
+  const saveDraft = d => { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); return true; } catch (e) { return false; } };
+  const loadDraft = () => { try { const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); return d && d.draft ? d : null; } catch (e) { return null; } };
+
   const pathHTML = (p, current = -1) => `
     <div class="itin-path">
       <h4>${p.name}</h4>
@@ -143,5 +231,5 @@ window.EY = (() => {
     };
   }
 
-  return { itinerary, team, pathHTML, screens, mountPhone, I };
+  return { itinerary, team, pathHTML, screens, mountPhone, I, buildDraft, saveDraft, loadDraft };
 })();

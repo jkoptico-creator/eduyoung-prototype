@@ -2,11 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>지민 님의 브리즈번 유학 여정표 · 에듀영</title>
 <meta name="claude:search" content="유미 AI 상담으로 만든 유학 여정표 예시 페이지. 학생이 말한 내용을 정리하고, 어학 과정 후 간호학 지원과 간호학 바로 지원 두 경로의 차이를 표로 비교하며, 공통 절차와 상담 때 확인할 질문, 저장과 상담 신청 버튼이 있어요.">
-<link rel="stylesheet" href="assets/ey.css?v=20261209c">
+<link rel="stylesheet" href="assets/ey.css?v=20261209d">
 <style>
 body{background:var(--paper)}
 .top{position:sticky;top:0;z-index:20;height:56px;display:flex;align-items:center;background:rgba(247,247,247,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(0,0,0,.06)}
@@ -119,7 +118,7 @@ body{background:var(--paper)}
 
     <aside class="side">
       <section class="panel actions" aria-label="여정표 저장과 상담">
-        <a class="btn btn-primary" href="consult.html?with=itinerary">이 두 경로를 상담사와 비교하기</a>
+        <a class="btn btn-primary" id="cmpConsult" href="consult.html?with=itinerary">이 두 경로를 상담사와 비교하기</a>
         <div class="pair"><button type="button" id="saveBtn">여정표 저장</button><button type="button" onclick="print()">PDF로 저장</button></div>
         <a class="btn btn-ghost" href="index.html#top">유미 AI에게 더 물어보기</a>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -137,13 +136,17 @@ body{background:var(--paper)}
   </div>
 </main>
 
-<script src="assets/eduyoung-agent.js?v=20261209c"></script>
-<script src="assets/screens.js?v=20261209c"></script>
+<script src="assets/eduyoung-agent.js?v=20261209d"></script>
+<script src="assets/screens.js?v=20261209d"></script>
 <script>
 {
   const $ = s => document.querySelector(s);
   const esc = v => String(v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const it = EY.itinerary, KEY = "ey-itinerary-facts-v1";
+  const qs = new URLSearchParams(location.search), wantDraft = qs.get("draft") === "1", draft = wantDraft ? EY.loadDraft() : null;
+  const it = draft || EY.itinerary, KEY = draft ? "ey-draft-facts-v1" : "ey-itinerary-facts-v1";
+  if (draft) { document.title = it.title + " · 에듀영"; document.querySelector(".top .badge").textContent = "내 초안"; }
+  if (wantDraft && !draft) document.querySelector(".head .hint").textContent = "저장된 내 질문을 찾지 못해 예시 여정표를 보여드려요. 메인 화면에서 질문을 보내면 내 여정표 초안이 만들어져요.";
+  if (draft) { document.querySelector(".made b").textContent = "내 질문으로 만든 여정표 초안"; document.querySelector(".made span").textContent = "답을 이어가면 더 정확해져요"; }
   let facts = it.facts.map(f => f.slice());
   try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (Array.isArray(saved) && saved.length === facts.length) facts = saved; } catch (e) {}
 
@@ -167,7 +170,7 @@ body{background:var(--paper)}
   });
 
   /* comparison: only what differs between the two paths */
-  $("#cmp").innerHTML = `<thead><tr><th>지민 님이 궁금한 점</th><th>${esc(it.options[0])}</th><th>${esc(it.options[1])}</th></tr></thead><tbody>` +
+  $("#cmp").innerHTML = `<thead><tr><th>${draft ? "궁금한 점" : "지민 님이 궁금한 점"}</th><th>${esc(it.options[0])}</th><th>${esc(it.options[1])}</th></tr></thead><tbody>` +
     it.compare.map(r => `<tr><th>${esc(r.q)}</th><td data-l="${esc(it.options[0])}">${esc(r.a)}${r.check[0] ? `<br><span class="chk-tag">${esc(r.check[0])}</span>` : ""}</td><td data-l="${esc(it.options[1])}">${esc(r.b)}${r.check[1] ? `<br><span class="chk-tag">${esc(r.check[1])}</span>` : ""}</td></tr>`).join("") + "</tbody>";
   $("#common").innerHTML = it.common.map(s => `<li>${esc(s)}</li>`).join("");
   $("#open").innerHTML = it.open.map(s => /비자/.test(s)
@@ -177,6 +180,7 @@ body{background:var(--paper)}
   $("#faces").innerHTML = EY.team.map(p => `<img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사">`).join("");
   $("#names").textContent = EY.team.map(p => p.n).join(" · ");
 
+  if (draft) $("#cmpConsult").setAttribute("href", "consult.html?with=draft");
   $("#saveBtn").addEventListener("click", () => {
     try { localStorage.setItem("ey-itinerary-saved", new Date().toLocaleString("ko-KR")); $("#toast").textContent = "이 브라우저에 여정표를 저장했어요. 다른 기기에서도 보려면 PDF로 저장하세요."; }
     catch (e) { $("#toast").textContent = "이 브라우저에서는 저장할 수 없어요. PDF로 저장해 주세요."; }

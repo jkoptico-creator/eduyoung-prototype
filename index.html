@@ -2,11 +2,10 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>에듀영 | 호주 유학, 내 상황에선 어떤 선택이 가능할까요?</title>
+<title>에듀영 | 호주 유학, 어디서부터 시작할까요?</title>
 <meta name="claude:search" content="에듀영 호주 유학 홈페이지 프로토타입. 방문자가 자기 상황을 질문하면 유미 AI가 답하고 두 경로를 비교하는 유학 여정표를 만들어 주며, 그 여정표를 읽은 브리즈번 상담팀이 상담을 이어가는 흐름을 스크롤 장면으로 보여 줘요. 흑백 바탕에 큰 한글 타이포그래피, 호주 현지 사진, 상담사 사진이 있는 랜딩 페이지예요.">
-<link rel="stylesheet" href="assets/ey.css?v=20261209c">
+<link rel="stylesheet" href="assets/ey.css?v=20261209d">
 <style>
 :root{--pad:clamp(20px,3.2vw,48px);--inset:clamp(8px,1vw,14px)}
 body{background:var(--paper);color:var(--ink);overflow-x:hidden}
@@ -100,6 +99,10 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 .ask-pin{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center;padding:96px var(--pad) 80px}
 .ask-scene h2{font-size:clamp(30px,3.6vw,58px);font-weight:500;line-height:1.16;letter-spacing:-.035em;color:#F5F5F7;max-width:13em}
 .ask-scene .small{margin-top:16px}
+.ask-scene .mode{display:inline-flex;margin-bottom:14px;padding:5px 12px;border-radius:999px;background:#2C2C2E;font-size:12.5px;font-weight:600;color:#C7C7CC}
+.ask-scene .mode.mine{background:rgba(45,184,188,.16);color:#7FD6D8}
+.draft-note{margin-top:16px!important}
+.back-ex{margin-top:10px;font-size:14px;color:#F5F5F7}
 .dialog{margin-top:30px;display:flex;flex-direction:column;gap:12px;max-width:560px}
 .dialog .m{max-width:90%;padding:13px 17px;border-radius:20px;font-size:clamp(14.5px,1.05vw,16px);line-height:1.6}
 .dialog .who{display:block;font-size:12px;font-weight:600;margin-bottom:4px;opacity:.7}
@@ -207,7 +210,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 
 /* S6 close */
 .close{padding:18vh var(--pad) 0;text-align:center;margin-bottom:var(--inset)}
-.close .big{max-width:9em;margin:16px auto 0}
+.close .big{max-width:11em;margin:16px auto 0}
 .close .small{margin:18px auto 0;max-width:30em}
 .close .two{margin-top:30px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .close .two .btn{min-height:54px;padding:0 26px;font-size:16px}
@@ -243,7 +246,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 <!-- S1 · 첫 화면 -->
 <section class="light hero" id="top" data-stage="시작">
   <div class="copy">
-    <h1>호주 유학, 내 상황에선 어떤 선택이 가능할까요?</h1>
+    <h1>호주 유학, 어디서부터 시작할까요?</h1>
     <p class="lede">관심 있는 전공이나 도시, 지금 가장 궁금한 점부터 들려주세요. 알아볼 만한 과정과 예상 비용, 준비 일정을 담은 유학 여정표를 받아볼 수 있습니다.</p>
     <form class="asker" id="askHero" autocomplete="off">
       <label class="ask-label" id="askLabel" for="qHero">에듀영 AI 상담 · 유미</label>
@@ -251,7 +254,6 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
         <textarea id="qHero" name="q" rows="2" placeholder="예: 내년 7월에 브리즈번에서 간호학을 시작하고 싶어요. 영어 준비부터 해야 할까요?"></textarea>
         <button class="btn btn-teal" type="submit">질문 보내기</button>
       </div>
-      <div class="ask-links"><a class="link-arrow" href="itinerary.html">여정표 예시 보기</a></div>
     </form>
   </div>
   <div class="hscene">
@@ -278,25 +280,29 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 <section class="dark ask-scene" id="s-ask" data-stage="질문">
   <div class="ask-pin">
     <div>
-      <h2>내년 7월, 브리즈번에서 간호학을 시작할 수 있을까요?</h2>
-      <p class="small">대화가 끝나면 내 여정표를 받아볼 수 있어요. 상담을 신청할 때 담당자와 공유할 내용을 선택하세요.</p>
+      <p class="mode" id="askMode">지민 님의 상담 예시</p>
+      <h2 id="askTitle">내년 7월, 브리즈번에서 간호학을 시작할 수 있을까요?</h2>
+      <p class="small" id="askSub">대화가 끝나면 내 여정표를 받아볼 수 있어요. 상담을 신청할 때 담당자와 공유할 내용을 선택하세요.</p>
       <div class="dialog" id="dialog" aria-label="유미 AI와의 대화 예시">
         <div class="m me" data-st="listening"><span class="who">지민</span><span id="firstQ">내년 7월에 브리즈번에서 간호학을 시작하고 싶어요. 영어 준비부터 해야 할까요?</span></div>
         <div class="m yu-m" data-st="speaking"><span class="who">유미 AI</span>지금 영어 성적으로 지원할 수 있는 과정이 있는지부터 살펴볼 수 있어요. 영어 준비가 더 필요하다면 7월에 어학 과정을 시작하는 방법도 함께 비교해 볼게요. 최근에 본 영어 시험이 있나요?</div>
         <div class="m me" data-st="thinking"><span class="who">지민</span>아직 시험은 안 봤어요. 한국에서 대학은 졸업했고요.</div>
         <div class="m yu-m" data-st="success"><span class="who">유미 AI</span>그럼 두 경로를 여정표에 담아볼게요. 하나는 영어를 준비한 뒤 간호학에 지원하는 경로이고, 다른 하나는 영어 요건을 갖춰 간호학에 바로 지원하는 경로예요. 학교별 영어 요건과 7월 입학 가능 여부는 확인할 항목으로 표시해 둘게요.</div>
       </div>
+      <p class="small draft-note" id="draftNote" hidden>질문만으로 만든 초안이에요. 유미 AI의 질문에 답을 이어가면 여정표가 더 정확해지고, 상담사도 그 내용을 바탕으로 이야기를 시작해요.</p>
+      <button class="textlink back-ex" type="button" id="backEx" hidden>지민 님 예시 다시 보기</button>
     </div>
     <div class="card" id="planCard">
       <div class="t" id="planTitle"></div>
       <div class="g" id="planGoal"></div>
-      <div class="said"><b>말씀해 주신 내용을 이렇게 정리했습니다</b><span id="planSaid"></span></div>
+      <div class="said"><b>말씀해 주신 내용</b><span id="planSaid"></span></div>
       <table class="cmp" id="planCmp"></table>
       <div class="acts">
-        <a class="btn btn-primary" href="itinerary.html">여정표 전체 보기</a>
-        <a class="btn btn-ghost" href="consult.html?with=itinerary">이 두 경로를 상담사와 비교하기</a>
+        <a class="btn btn-primary" id="cardFull" href="itinerary.html">여정표 전체 보기</a>
+        <button class="btn btn-ghost" type="button" id="cardMine">내 유학 여정표 만들기</button>
+        <a class="btn btn-ghost" id="cardSend" href="consult.html?with=draft" hidden>이 여정표로 상담 신청</a>
       </div>
-      <p class="note">예시 여정표예요. 학비, 입학 요건, 개강일은 학교 확인 후 출처와 기준일을 함께 표시해요.</p>
+      <p class="note" id="cardNote">예시 여정표예요. 학비, 입학 요건, 개강일은 학교 확인 후 출처와 기준일을 함께 표시해요.</p>
     </div>
   </div>
 </section>
@@ -307,7 +313,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   <div class="pickup">
     <div class="msg">
       <div class="head"><span class="mini-faces" id="msgFaces"></span><div><b>에듀영 상담사</b><span>지민 님의 여정표를 읽고 보낸 첫 메시지</span></div></div>
-      <div class="bub">지민 님, 브리즈번에서 간호학을 생각하고 계시네요. 여정표에 7월을 목표로 적어주셨는데, 그때 시작하고 싶은 게 간호학 수업인가요? 아니면 7월에 호주에 도착해서 영어부터 준비하는 일정도 괜찮으세요? 그 차이에 따라 살펴볼 학교가 달라져요.</div>
+      <div class="bub">지민 님, 7월에 간호학 수업을 시작하고 싶으세요? 아니면 그때 브리즈번에 와서 영어부터 준비하는 일정도 괜찮으세요? 어느 쪽인지에 따라 살펴볼 학교가 달라져요.</div>
       <div class="ref"><i></i>공유한 내용: 말씀해 주신 내용 · 두 경로 비교 · 확인할 항목</div>
     </div>
     <figure class="voice">
@@ -317,7 +323,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
     </figure>
   </div>
   <div class="team-grid" id="teamGrid"></div>
-  <div class="cta-row"><a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a><a class="btn btn-ghost" href="consult.html?with=itinerary">여정표를 보내고 상담 신청</a></div>
+  <div class="cta-row"><a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a><button class="btn btn-ghost" type="button" id="toAsk2">내 유학 여정표 만들기</button></div>
 </section>
 
 <!-- S4 · 호주에서의 하루 -->
@@ -352,8 +358,8 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 <!-- S5 · 등록 후 학생 포털 -->
 <section class="light" id="s-portal" data-stage="학생 포털">
   <div class="portal-intro">
-    <h2 class="big lit" id="litPortal">등록 후에는, 학생 포털에서</h2>
-    <p class="small">내 여정표, 필요한 서류, 다음 상담 일정을 확인하는 곳이에요.</p>
+    <h2 class="big lit" id="litPortal">등록 후에는 무엇을 준비하나요?</h2>
+    <p class="small">학생 포털에서 제출할 서류와 다음 상담 일정을 확인하세요.</p>
     <div class="meta"><span class="badge badge-soon">출시 예정</span><a class="textlink" href="notify.html">출시 알림 받기</a><a class="link-arrow" href="portal.html">화면 미리보기</a></div>
   </div>
   <div class="portal-pin" id="portalPin">
@@ -370,8 +376,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 <!-- S6 · 마지막 화면 -->
 <section class="dark close" id="close" data-stage="시작하기">
   <eduyoung-agent state="greeting" size="110" on-dark style="width:110px;height:110px"><img src="assets/yumi/eduyoung-agent-greeting-on-dark.svg" alt=""></eduyoung-agent>
-  <h2 class="big">원하는 방식으로 시작하세요.</h2>
-  <p class="small">먼저 여정표를 받아보고 싶다면 유미 AI에게, 처음부터 사람과 이야기하고 싶다면 상담사에게.</p>
+  <h2 class="big">호주 유학, 지금 궁금한 점부터 들려주세요.</h2>
   <div class="two"><button class="btn btn-teal" type="button" id="toAsk">내 유학 여정표 만들기</button><a class="btn btn-primary" href="consult.html">상담사와 이야기하기</a></div>
   <nav class="links" aria-label="더 알아보기">
     <a href="#">유학 후 이민<span>Study & Migration</span></a>
@@ -390,8 +395,8 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 </main>
 </div></div>
 
-<script src="assets/eduyoung-agent.js?v=20261209c"></script>
-<script src="assets/screens.js?v=20261209c"></script>
+<script src="assets/eduyoung-agent.js?v=20261209d"></script>
+<script src="assets/screens.js?v=20261209d"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/ScrollSmoother.min.js"></script>
@@ -409,11 +414,16 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   $("#heroFaces").innerHTML = team.map(p => `<img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사">`).join("");
   $("#msgFaces").innerHTML = team.slice(0, 3).map(p => `<img src="assets/img/team/${p.k}.jpg" alt="">`).join("");
   $("#teamGrid").innerHTML = team.map(p => `<figure><img src="assets/img/team/${p.k}.jpg" alt="${p.n} 상담사" loading="lazy"><figcaption><b>${p.n}</b>${p.area ? `<span>${esc(p.area)}</span>` : ""}</figcaption></figure>`).join("");
-  $("#planTitle").textContent = it.title;
-  $("#planGoal").textContent = it.goal;
-  $("#planSaid").textContent = it.summary;
-  $("#planCmp").innerHTML = `<thead><tr><th>지민 님이 궁금한 점</th><th>${it.options[0]}</th><th>${it.options[1]}</th></tr></thead><tbody>` +
-    it.compare.map(r => `<tr><th>${r.q}</th><td data-l="${it.options[0]}">${r.a}${r.check[0] ? `<br><span class="chk-tag">${r.check[0]}</span>` : ""}</td><td data-l="${it.options[1]}">${r.b}${r.check[1] ? `<br><span class="chk-tag">${r.check[1]}</span>` : ""}</td></tr>`).join("") + "</tbody>";
+  const renderPlan = d => {
+    $("#planTitle").textContent = d.title;
+    $("#planGoal").textContent = d.goal;
+    $("#planSaid").textContent = d.summary;
+    const o = d.options.map(esc), who = d.draft ? "궁금한 점" : "지민 님이 궁금한 점";
+    $("#planCmp").innerHTML = `<thead><tr><th>${who}</th><th>${o[0]}</th><th>${o[1]}</th></tr></thead><tbody>` +
+      d.compare.map(r => `<tr><th>${esc(r.q)}</th><td data-l="${o[0]}">${esc(r.a)}${r.check[0] ? `<br><span class="chk-tag">${esc(r.check[0])}</span>` : ""}</td><td data-l="${o[1]}">${esc(r.b)}${r.check[1] ? `<br><span class="chk-tag">${esc(r.check[1])}</span>` : ""}</td></tr>`).join("") + "</tbody>";
+  };
+  renderPlan(it);
+  const exampleDialog = $("#dialog").innerHTML;
   const feed = $("#feed");
   feed.innerHTML = EY.screens.map(s => `<div class="app" data-screen="${s.id}">${s.html}</div>`).join("");
   EY.mountPhone($("#sideL"), { start: 1 }); EY.mountPhone($("#sideR"), { start: 3 });
@@ -421,9 +431,29 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 
   /* asking: the visitor's own question becomes the first message of the story */
   const goTo = (sel) => { if (window.__smoother) window.__smoother.scrollTo(sel, true, "top top"); else $(sel).scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
-  $("#askHero").addEventListener("submit", e => { e.preventDefault(); const v = $("#qHero").value.trim(); if (v) $("#firstQ").textContent = v; goTo("#s-ask"); });
+  /* A visitor's own question becomes their own scene: their question, 유미 AI's answer to it, and a draft itinerary. */
+  const setMode = (mine, d) => {
+    $("#askMode").textContent = mine ? "내 질문" : "지민 님의 상담 예시"; $("#askMode").classList.toggle("mine", mine);
+    $("#askTitle").textContent = mine ? "내 질문으로 만든 여정표 초안" : "내년 7월, 브리즈번에서 간호학을 시작할 수 있을까요?";
+    $("#draftNote").hidden = !mine; $("#backEx").hidden = !mine;
+    $("#cardMine").hidden = mine; $("#cardSend").hidden = !mine;
+    $("#cardFull").setAttribute("href", mine ? "itinerary.html?draft=1" : "itinerary.html");
+    $("#cardNote").textContent = mine ? "학비, 입학 요건, 개강일처럼 학교마다 다른 내용은 확인 후 출처와 기준일을 함께 표시해요." : "예시 여정표예요. 학비, 입학 요건, 개강일은 학교 확인 후 출처와 기준일을 함께 표시해요.";
+    if (mine) $("#dialog").innerHTML = `<div class="m me"><span class="who">나</span>${esc(d.question)}</div><div class="m yu-m"><span class="who">유미 AI</span>${esc(d.reply)}</div>`;
+    else $("#dialog").innerHTML = exampleDialog;
+    renderPlan(mine ? d : it);
+    if (window.__askTL) { window.__askTL.scrollTrigger.kill(true); window.__askTL.kill(); window.__askTL = null; if (window.gsap) { gsap.set("#dialog .m, #planCmp tbody tr, #planCard", { clearProps: "all" }); ScrollTrigger.refresh(); } }
+  };
+  $("#askHero").addEventListener("submit", e => {
+    e.preventDefault(); const v = $("#qHero").value.trim();
+    if (v) { const d = EY.buildDraft(v); EY.saveDraft(d); setMode(true, d); if (window.__yuSay) window.__yuSay("speaking"); }
+    setTimeout(() => goTo("#s-ask"), 60);
+  });
+  $("#backEx").addEventListener("click", () => setMode(false));
+  const focusAsk = () => { goTo("#top"); setTimeout(() => $("#qHero").focus({ preventScroll: true }), 900); };
+  $("#cardMine").addEventListener("click", focusAsk); $("#toAsk2").addEventListener("click", focusAsk);
   $("#qHero").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#askHero").requestSubmit(); } });
-  $("#toAsk").addEventListener("click", () => { goTo("#top"); setTimeout(() => $("#qHero").focus({ preventScroll: true }), 900); });
+  $("#toAsk").addEventListener("click", focusAsk);
 
   /* chrome */
   const fill = $(".bar .fill"), pct = $(".bar .pct"), stageName = $(".bar .stage-name");
@@ -432,6 +462,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
 
   const yu = $("#yu"), yuA = $("#yuA");
   const setState = st => { if (st && yuA.state !== st) yuA.state = st; };
+  window.__yuSay = setState;
 
   if (!hasGsap || reduce) {
     $$(".lit .w").forEach(w => w.style.color = "inherit");
@@ -515,7 +546,7 @@ eduyoung-agent>img{display:block;width:100%;height:100%}
   const msgs = $$("#dialog .m"), rows = $$("#planCmp tbody tr");
   gsap.matchMedia().add("(min-width: 981px)", () => {
     gsap.set(msgs, { opacity: 0, y: 16 }); gsap.set("#planCard", { opacity: .25 }); gsap.set(rows, { opacity: 0, y: 10 });
-    const tl = gsap.timeline({ scrollTrigger: { trigger: "#s-ask .ask-pin", start: "top top", end: "+=260%", scrub: .5, pin: true,
+    const tl = window.__askTL = gsap.timeline({ scrollTrigger: { trigger: "#s-ask .ask-pin", start: "top top", end: "+=260%", scrub: .5, pin: true,
       onUpdate: self => { const shown = msgs.filter(m => +gsap.getProperty(m, "opacity") > .5), last = shown[shown.length - 1]; setState(self.progress > .8 ? "success" : last ? last.dataset.st : "idle"); } } });
     msgs.forEach((m, i) => tl.to(m, { opacity: 1, y: 0, duration: .5, ease: "power2.out" }, i * .7));
     tl.to("#planCard", { opacity: 1, duration: .4 }, 2.2)
